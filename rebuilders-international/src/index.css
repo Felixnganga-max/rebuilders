@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body bg-white text-brand-ink antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand-purple-soft px-4 py-1.5 text-sm font-bold text-brand-purple;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-gradient px-6 py-3 font-bold text-white shadow-card transition-shadow hover:shadow-glow;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand-purple px-6 py-3 font-bold text-brand-purple transition-colors hover:bg-brand-purple hover:text-white;
+  }
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-brand-black transition-shadow hover:shadow-glow;
+  }
+  .section-title {
+    @apply text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl;
+  }
+  .input {
+    @apply w-full rounded-xl border border-brand-purple/20 bg-white px-4 py-3 outline-none transition focus:border-brand-purple focus:ring-4 focus:ring-brand-purple/10;
+  }
+}
+
+.text-gradient {
+  background-image: linear-gradient(135deg, #7c3aed, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
