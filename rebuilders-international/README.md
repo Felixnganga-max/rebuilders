@@ -24,3 +24,9 @@ npm run dev
 
 ## Ad banners
 Floating banner is 6:1 (recommended 1800x300px), PNG/JPG/WebP, max 2MB. The dashboard rejects other shapes.
+
+## Images
+All placeholder photos are Unsplash links listed in `src/lib/images.js`. To use your own, drop files in `public/images/` and point the entries there (e.g. `coach: "/images/doris.jpg"`). Photos that fail to load fall back to a solid colour.
+
+## Style rules
+Sharp corners everywhere and solid colours only (no gradients). Colors live in `tailwind.config.js`.

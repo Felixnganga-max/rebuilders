@@ -53,7 +53,7 @@ function Dropdown({ trigger, children, align = "left" }) {
             transition={{ duration: 0.18 }}
             className={`absolute top-full z-50 pt-3 ${align === "right" ? "right-0" : "left-0"}`}
           >
-            <div className="w-64 overflow-hidden rounded-2xl border border-brand-purple/10 bg-white p-2 shadow-card">
+            <div className="w-64 overflow-hidden  border border-brand-purple/10 bg-white p-2 shadow-card">
               {children}
             </div>
           </motion.div>
@@ -68,9 +68,9 @@ function ServiceItems() {
     <Link
       key={s.id}
       to={s.path}
-      className="flex items-center gap-3 rounded-xl px-3 py-3 font-medium transition hover:bg-brand-purple-soft hover:text-brand-purple"
+      className="flex items-center gap-3  px-3 py-3 font-medium transition hover:bg-brand-purple-soft hover:text-brand-purple"
     >
-      <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-purple-soft text-brand-purple">
+      <span className="grid h-9 w-9 place-items-center bg-brand-purple-soft text-brand-purple">
         <Icon name={s.icon} size={18} />
       </span>
       {s.title}
@@ -108,7 +108,7 @@ export default function Navbar() {
       <div className="container-x flex items-center justify-between gap-4">
         {/* Logo = Home */}
         <Link to="/" aria-label={`${site.name} home`} className="flex items-center gap-2.5">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-black font-display text-lg font-extrabold text-gradient">
+          <span className="grid h-10 w-10 place-items-center  bg-brand-black font-display text-lg font-extrabold text-brand-pink">
             R
           </span>
           <span className="leading-none">
@@ -141,7 +141,7 @@ export default function Navbar() {
           <Dropdown
             align="right"
             trigger={(open) => (
-              <span className="flex items-center gap-2 rounded-xl border border-brand-purple/20 px-4 py-2.5 text-sm font-bold">
+              <span className="flex items-center gap-2  border border-brand-purple/20 px-4 py-2.5 text-sm font-bold">
                 <LayoutGrid size={16} className="text-brand-purple" />
                 Programs
                 <ChevronDown size={16} className={`transition-transform ${open ? "rotate-180" : ""}`} />
@@ -154,7 +154,7 @@ export default function Navbar() {
           <Link
             to="/login"
             aria-label={isAuthenticated ? "Open dashboard" : "Log in"}
-            className="grid h-11 w-11 place-items-center rounded-full border border-brand-purple/20 text-brand-ink transition hover:bg-brand-purple hover:text-white"
+            className="grid h-11 w-11 place-items-center border border-brand-purple/20 text-brand-ink transition hover:bg-brand-purple hover:text-white"
           >
             <User size={20} />
           </Link>
@@ -163,7 +163,7 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <div className="flex items-center gap-2 lg:hidden">
-          <Link to="/login" aria-label="Log in" className="grid h-10 w-10 place-items-center rounded-full border border-brand-purple/20">
+          <Link to="/login" aria-label="Log in" className="grid h-10 w-10 place-items-center border border-brand-purple/20">
             <User size={18} />
           </Link>
           <button
@@ -171,7 +171,7 @@ export default function Navbar() {
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((o) => !o)}
-            className="grid h-10 w-10 place-items-center rounded-full bg-brand-black text-white"
+            className="grid h-10 w-10 place-items-center bg-brand-black text-white"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -191,13 +191,13 @@ export default function Navbar() {
             <div className="container-x flex max-h-[80vh] flex-col gap-1 overflow-y-auto py-4">
               <p className="px-2 text-xs font-bold uppercase tracking-widest text-brand-purple">What We Do</p>
               {services.map((s) => (
-                <button key={s.id} onClick={() => navigate(s.path)} className="rounded-xl px-3 py-3 text-left font-medium hover:bg-brand-purple-soft">
+                <button key={s.id} onClick={() => navigate(s.path)} className=" px-3 py-3 text-left font-medium hover:bg-brand-purple-soft">
                   {s.title}
                 </button>
               ))}
               <div className="my-2 h-px bg-brand-purple/10" />
               {links.map((l) => (
-                <NavLink key={l.to} to={l.to} className={({ isActive }) => `rounded-xl px-3 py-3 font-bold ${isActive ? "bg-brand-purple-soft text-brand-purple" : ""}`}>
+                <NavLink key={l.to} to={l.to} className={({ isActive }) => ` px-3 py-3 font-bold ${isActive ? "bg-brand-purple-soft text-brand-purple" : ""}`}>
                   {l.label}
                 </NavLink>
               ))}

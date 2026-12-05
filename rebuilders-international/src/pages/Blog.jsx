@@ -1,4 +1,5 @@
 import useContent from "../hooks/useContent";
+import { img } from "../lib/images";
 import PageHero from "../components/PageHero";
 import { PostCard } from "../components/cards";
 import { RevealItem, Stagger } from "../components/Reveal";
@@ -7,7 +8,7 @@ export default function Blog() {
   const { posts } = useContent();
   return (
     <>
-      <PageHero pill="Blog" title="Insights for the" highlight="rebuilding journey" text="Articles on growth, leadership, mentorship and wellbeing." />
+      <PageHero image={img.womanWriting} pill="Blog"title="Insights for the" highlight="rebuilding journey" text="Articles on growth, leadership, mentorship and wellbeing." />
       <section className="py-24">
         <div className="container-x">
           {posts.length === 0 ? (

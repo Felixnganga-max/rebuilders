@@ -25,9 +25,6 @@ export default {
         card: "0 10px 40px -12px rgba(124, 58, 237, 0.25)",
         glow: "0 0 0 6px rgba(236, 72, 153, 0.15)",
       },
-      backgroundImage: {
-        "brand-gradient": "linear-gradient(135deg, #7C3AED 0%, #EC4899 100%)",
-      },
     },
   },
   plugins: [],

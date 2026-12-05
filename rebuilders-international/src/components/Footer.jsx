@@ -8,12 +8,10 @@ import Reveal from "./Reveal";
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-brand-black text-white">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-purple/30 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-brand-pink/20 blur-3xl" />
       <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <Reveal from="left">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-white font-display text-lg font-extrabold text-gradient">R</span>
+            <span className="grid h-10 w-10 place-items-center  bg-white font-display text-lg font-extrabold text-brand-purple">R</span>
             <span className="font-display text-lg font-extrabold">Rebuilders International</span>
           </Link>
           <p className="mt-5 max-w-xs text-white/70">{site.tagline}. Coaching, mentorship and training, virtual and in person.</p>
@@ -25,7 +23,7 @@ export default function Footer() {
           <div className="mt-6 flex gap-3">
             {socials.map((s) => (
               <a key={s.id} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}
-                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:-translate-y-1 hover:bg-brand-gradient">
+                className="grid h-10 w-10 place-items-center bg-white/10 transition hover:-translate-y-1 hover:bg-brand-purple">
                 <Icon name={s.id} size={18} />
               </a>
             ))}

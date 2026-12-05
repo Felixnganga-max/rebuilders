@@ -1,21 +1,22 @@
+import { img } from "./images";
 // MOCK DATA. Replace with real content (or API calls via hooks) later.
 // Icons are Lucide icon names, resolved in components/Icon.jsx.
 
 export const audiences = [
   {
-    id: "corporates",
+    id: "corporates", image: img.meetingTable,
     title: "Corporates",
     icon: "Building2",
     text: "Leadership development, team culture and performance coaching for organizations.",
   },
   {
-    id: "students",
+    id: "students", image: img.student,
     title: "Students",
     icon: "GraduationCap",
     text: "Mentorship, career direction and life skills for young people finding their path.",
   },
   {
-    id: "general",
+    id: "general", image: img.twoWomenSofa,
     title: "General Public",
     icon: "Users",
     text: "Personal growth, relationships and purpose for individuals and families.",
@@ -24,21 +25,21 @@ export const audiences = [
 
 export const services = [
   {
-    id: "programs",
+    id: "programs", image: img.penTable,
     title: "Programs",
     path: "/what-we-do#programs",
     icon: "Layers",
     text: "Structured training and mentorship programs, virtual or in person.",
   },
   {
-    id: "consultations",
+    id: "consultations", image: img.twoWomenLaptop,
     title: "Consultations",
     path: "/what-we-do#consultations",
     icon: "MessagesSquare",
     text: "One-on-one expert sessions to work through a specific challenge.",
   },
   {
-    id: "counseling",
+    id: "counseling", image: img.therapy,
     title: "Counseling Sessions",
     path: "/what-we-do#counseling",
     icon: "HeartHandshake",
@@ -48,7 +49,7 @@ export const services = [
 
 export const programs = [
   {
-    id: "p1",
+    id: "p1", image: img.trainingRoom,
     title: "Leadership Rebuild",
     tag: "Corporate",
     mode: "Virtual & Physical",
@@ -57,7 +58,7 @@ export const programs = [
     text: "A practical program for managers and teams on vision, communication and accountability.",
   },
   {
-    id: "p2",
+    id: "p2", image: img.student,
     title: "Youth Purpose Mentorship",
     tag: "Students",
     mode: "Physical",
@@ -66,7 +67,7 @@ export const programs = [
     text: "Helping students discover strengths, set goals and build confidence for life after school.",
   },
   {
-    id: "p3",
+    id: "p3", image: img.coach,
     title: "Rebuild Your Life Coaching",
     tag: "General",
     mode: "Virtual",
@@ -75,7 +76,7 @@ export const programs = [
     text: "Guided coaching to reset habits, mindset and direction in any season of life.",
   },
   {
-    id: "p4",
+    id: "p4", image: img.coupleField,
     title: "Marriage and Family Foundations",
     tag: "General",
     mode: "Virtual & Physical",
@@ -84,7 +85,7 @@ export const programs = [
     text: "Tools for communication, trust and shared vision at home.",
   },
   {
-    id: "p5",
+    id: "p5", image: img.penTable,
     title: "Workplace Wellness Workshop",
     tag: "Corporate",
     mode: "Physical",
@@ -93,7 +94,7 @@ export const programs = [
     text: "A one day workshop on stress, burnout and healthy team culture.",
   },
   {
-    id: "p6",
+    id: "p6", image: img.graduate,
     title: "Career Launchpad",
     tag: "Students",
     mode: "Virtual",
@@ -104,12 +105,12 @@ export const programs = [
 ];
 
 export const consultationTopics = [
-  { id: "c1", title: "Career Direction", duration: "45 min", price: "KES 3,000", icon: "Compass", text: "Clarify your next move and build a plan around it." },
-  { id: "c2", title: "Leadership and Team Issues", duration: "60 min", price: "KES 5,000", icon: "Users", text: "Work through conflict, performance or culture challenges." },
-  { id: "c3", title: "Personal Growth Planning", duration: "45 min", price: "KES 3,000", icon: "Sprout", text: "Set goals and habits that stick." },
-  { id: "c4", title: "Relationships and Family", duration: "60 min", price: "KES 4,000", icon: "Heart", text: "Guidance on communication and healthy boundaries." },
-  { id: "c5", title: "Business Mindset", duration: "45 min", price: "KES 4,000", icon: "Briefcase", text: "Rethink focus, decisions and growth as a founder." },
-  { id: "c6", title: "Life Transitions", duration: "60 min", price: "KES 4,000", icon: "Route", text: "Navigate change, loss, relocation or a fresh start." },
+  { id: "c1", image: img.macbook, title: "Career Direction", duration: "45 min", price: "KES 3,000", icon: "Compass", text: "Clarify your next move and build a plan around it." },
+  { id: "c2", image: img.presenter, title: "Leadership and Team Issues", duration: "60 min", price: "KES 5,000", icon: "Users", text: "Work through conflict, performance or culture challenges." },
+  { id: "c3", image: img.armsSpread, title: "Personal Growth Planning", duration: "45 min", price: "KES 3,000", icon: "Sprout", text: "Set goals and habits that stick." },
+  { id: "c4", image: img.coupleSit, title: "Relationships and Family", duration: "60 min", price: "KES 4,000", icon: "Heart", text: "Guidance on communication and healthy boundaries." },
+  { id: "c5", image: img.stickyNotes, title: "Business Mindset", duration: "45 min", price: "KES 4,000", icon: "Briefcase", text: "Rethink focus, decisions and growth as a founder." },
+  { id: "c6", image: img.rockSilhouette, title: "Life Transitions", duration: "60 min", price: "KES 4,000", icon: "Route", text: "Navigate change, loss, relocation or a fresh start." },
 ];
 
 export const counselingTopics = [
@@ -128,22 +129,22 @@ export const counselingDetails = {
 };
 
 export const books = [
-  { id: "b1", title: "Rebuild: Start From the Foundation", price: "KES 1,500", tag: "Bestseller", blurb: "A practical guide to rebuilding your life from the inside out.", color: "from-brand-purple to-brand-pink" },
-  { id: "b2", title: "The Quiet Leader", price: "KES 1,800", tag: "New", blurb: "Leading with presence, humility and clarity.", color: "from-brand-black to-brand-purple" },
-  { id: "b3", title: "Whole Again", price: "KES 1,200", tag: "", blurb: "Stories and steps for healing after loss.", color: "from-brand-pink to-brand-purple" },
-  { id: "b4", title: "Raising Purpose", price: "KES 1,400", tag: "", blurb: "Mentoring young people toward meaningful lives.", color: "from-brand-purple-dark to-brand-pink" },
+  { id: "b1", image: img.books1, title: "Rebuild: Start From the Foundation", price: "KES 1,500", tag: "Bestseller", blurb: "A practical guide to rebuilding your life from the inside out." },
+  { id: "b2", image: img.books2, title: "The Quiet Leader", price: "KES 1,800", tag: "New", blurb: "Leading with presence, humility and clarity." },
+  { id: "b3", image: img.books3, title: "Whole Again", price: "KES 1,200", tag: "", blurb: "Stories and steps for healing after loss." },
+  { id: "b4", image: img.books4, title: "Raising Purpose", price: "KES 1,400", tag: "", blurb: "Mentoring young people toward meaningful lives." },
 ];
 
 export const posts = [
-  { id: "post-1", title: "Five habits of people who rebuild well", category: "Growth", date: "2026-11-20", readTime: "5 min read", excerpt: "Rebuilding is rarely dramatic. It is usually five small habits repeated daily.", body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." },
-  { id: "post-2", title: "Why mentorship beats motivation", category: "Mentorship", date: "2026-11-05", readTime: "4 min read", excerpt: "Motivation fades by Thursday. A mentor is still there on Friday.", body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur." },
-  { id: "post-3", title: "Burnout is not a badge of honour", category: "Wellness", date: "2026-10-18", readTime: "6 min read", excerpt: "How leaders can recognise burnout early, in themselves and their teams.", body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." },
+  { id: "post-1", image: img.womanWriting, title: "Five habits of people who rebuild well", category: "Growth", date: "2026-11-20", readTime: "5 min read", excerpt: "Rebuilding is rarely dramatic. It is usually five small habits repeated daily.", body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." },
+  { id: "post-2", image: img.personChair, title: "Why mentorship beats motivation", category: "Mentorship", date: "2026-11-05", readTime: "4 min read", excerpt: "Motivation fades by Thursday. A mentor is still there on Friday.", body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur." },
+  { id: "post-3", image: img.rockMan, title: "Burnout is not a badge of honour", category: "Wellness", date: "2026-10-18", readTime: "6 min read", excerpt: "How leaders can recognise burnout early, in themselves and their teams.", body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." },
 ];
 
 export const stats = [
   { id: "years", value: "10+", label: "Years of Experience", icon: "Award" },
   { id: "clients", value: "2,500+", label: "Lives Impacted", icon: "Users" },
-  { id: "programs", value: "30+", label: "Programs Delivered", icon: "Layers" },
+  { id: "programs", image: img.penTable, value: "30+", label: "Programs Delivered", icon: "Layers" },
   { id: "books", value: "4", label: "Books Published", icon: "BookOpen" },
 ];
 

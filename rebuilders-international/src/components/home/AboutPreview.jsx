@@ -1,5 +1,6 @@
-import { UserRound } from "lucide-react";
 import { stats } from "../../lib/mockData";
+import { img } from "../../lib/images";
+import Photo from "../Photo";
 import Icon from "../Icon";
 import Button from "../Button";
 import Parallax, { Float } from "../Parallax";
@@ -12,13 +13,13 @@ export default function AboutPreview() {
       <div className="container-x grid items-center gap-16 lg:grid-cols-2">
         <Reveal from="left" className="relative mx-auto h-[420px] w-full max-w-lg sm:h-[500px]">
           <Parallax speed={30} rotate={2} className="absolute inset-y-0 right-0 w-3/4">
-            <div className="grid h-full place-items-center rounded-[2rem] border-8 border-white bg-brand-gradient text-white shadow-card"><UserRound size={110} strokeWidth={1.2} /></div>
+            <div className="h-full border-8 border-white bg-brand-purple shadow-card"><Photo src={img.twoWomenLaugh} alt="Two women laughing together" className="h-full w-full" /></div>
           </Parallax>
           <Parallax speed={-40} rotate={4} className="absolute bottom-0 left-0 h-1/2 w-1/2">
-            <div className="grid h-full place-items-center rounded-[2rem] border-8 border-white bg-brand-black text-white shadow-card"><Icon name="Users" size={56} /></div>
+            <div className="h-full border-8 border-white bg-brand-black shadow-card"><Photo src={img.twoWomenChairs} alt="Two women in conversation" className="h-full w-full" /></div>
           </Parallax>
           <Float className="absolute left-0 top-10" duration={4.5}>
-            <div className="-rotate-6 rounded-2xl bg-brand-purple px-6 py-4 text-center text-white shadow-card">
+            <div className="-rotate-6  bg-brand-purple px-6 py-4 text-center text-white shadow-card">
               <p className="font-display text-4xl font-extrabold">10+</p>
               <p className="text-sm font-bold">Years of Experience</p>
             </div>
@@ -31,7 +32,7 @@ export default function AboutPreview() {
             {stats.map((s) => (
               <RevealItem key={s.id} from="right">
                 <div className="flex items-center gap-4">
-                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-purple-soft text-brand-purple"><Icon name={s.icon} size={26} /></span>
+                  <span className="grid h-14 w-14 shrink-0 place-items-center  bg-brand-purple-soft text-brand-purple"><Icon name={s.icon} size={26} /></span>
                   <div>
                     <p className="font-display text-2xl font-extrabold">{s.value}</p>
                     <p className="text-sm text-brand-ink/70">{s.label}</p>

@@ -1,5 +1,6 @@
-import { UserRound } from "lucide-react";
 import { stats, values } from "../lib/mockData";
+import { img } from "../lib/images";
+import Photo from "../components/Photo";
 import PageHero from "../components/PageHero";
 import SectionHeading from "../components/SectionHeading";
 import Reveal, { RevealItem, Stagger } from "../components/Reveal";
@@ -11,14 +12,14 @@ import WhoWeServe from "../components/home/WhoWeServe";
 export default function About() {
   return (
     <>
-      <PageHero pill="About Us" title="We are the" highlight="Rebuilders" text="A coaching, mentorship and training practice dedicated to helping people and organizations rebuild on stronger foundations." />
+      <PageHero image={img.twoWomenChairs} pill="About Us" title="We are the" highlight="Rebuilders"text="A coaching, mentorship and training practice dedicated to helping people and organizations rebuild on stronger foundations." />
 
       <section className="py-24">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2">
           <Reveal from="left">
             <Parallax speed={25}>
-              <div className="grid aspect-[4/5] max-w-md place-items-center rounded-[2.5rem] bg-brand-gradient text-white shadow-card">
-                <div className="text-center"><UserRound size={130} strokeWidth={1.2} className="mx-auto" /><p className="mt-3 text-sm font-bold uppercase tracking-widest">Doris's photo here</p></div>
+              <div className="max-w-md border-8 border-brand-purple shadow-card">
+                <Photo src={img.coach} alt="Doris, founder of Rebuilders International" className="aspect-[4/5] w-full" />
               </div>
             </Parallax>
           </Reveal>
@@ -36,7 +37,7 @@ export default function About() {
             {stats.map((s) => (
               <RevealItem key={s.id}>
                 <div className="text-center">
-                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-gradient"><Icon name={s.icon} size={26} /></span>
+                  <span className="mx-auto grid h-14 w-14 place-items-center  bg-brand-purple"><Icon name={s.icon} size={26} /></span>
                   <p className="mt-4 font-display text-4xl font-extrabold">{s.value}</p>
                   <p className="text-white/70">{s.label}</p>
                 </div>
@@ -52,8 +53,8 @@ export default function About() {
           <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <RevealItem key={v.id}>
-                <div className="h-full rounded-3xl bg-brand-mist p-7 transition hover:-translate-y-2 hover:shadow-card">
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-white text-brand-purple shadow"><Icon name={v.icon} size={26} /></span>
+                <div className="h-full  bg-brand-mist p-7 transition hover:-translate-y-2 hover:shadow-card">
+                  <span className="grid h-14 w-14 place-items-center bg-white text-brand-purple shadow"><Icon name={v.icon} size={26} /></span>
                   <h3 className="mt-5 text-xl font-extrabold">{v.title}</h3>
                   <p className="mt-2 text-brand-ink/70">{v.text}</p>
                 </div>

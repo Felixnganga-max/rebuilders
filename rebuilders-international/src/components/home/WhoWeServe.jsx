@@ -1,5 +1,6 @@
 import { audiences } from "../../lib/mockData";
 import Icon from "../Icon";
+import Photo from "../Photo";
 import Parallax from "../Parallax";
 import { Star, Squiggle } from "../Doodles";
 import SectionHeading from "../SectionHeading";
@@ -15,12 +16,15 @@ export default function WhoWeServe() {
         <Stagger className="mt-14 grid gap-6 md:grid-cols-3">
           {audiences.map((a) => (
             <RevealItem key={a.id}>
-              <div className="group h-full rounded-3xl bg-brand-mist p-8 text-center transition hover:-translate-y-2 hover:bg-brand-black hover:text-white hover:shadow-card">
-                <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-white text-brand-purple shadow-card transition group-hover:rotate-12">
-                  <Icon name={a.icon} size={34} />
-                </span>
-                <h3 className="mt-6 text-2xl font-extrabold">{a.title}</h3>
-                <p className="mt-3 text-brand-ink/70 transition group-hover:text-white/70">{a.text}</p>
+              <div className="group h-full overflow-hidden bg-brand-mist text-center transition hover:-translate-y-2 hover:bg-brand-black hover:text-white hover:shadow-card">
+                <Photo src={a.image} alt={a.title} className="h-56 w-full" imgClassName="transition duration-500 group-hover:scale-105" />
+                <div className="px-8 pb-8">
+                  <span className="relative z-10 -mt-10 mx-auto grid h-20 w-20 place-items-center bg-white text-brand-purple shadow-card transition group-hover:rotate-12">
+                    <Icon name={a.icon} size={34} />
+                  </span>
+                  <h3 className="mt-5 text-2xl font-extrabold">{a.title}</h3>
+                  <p className="mt-3 text-brand-ink/70 transition group-hover:text-white/70">{a.text}</p>
+                </div>
               </div>
             </RevealItem>
           ))}

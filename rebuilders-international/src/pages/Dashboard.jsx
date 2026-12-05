@@ -53,13 +53,13 @@ function Overview() {
       <h2 className="text-2xl font-extrabold">Overview</h2>
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map(([l, v]) => (
-          <div key={l} className="rounded-2xl bg-brand-mist p-6">
+          <div key={l} className=" bg-brand-mist p-6">
             <p className="text-sm text-brand-ink/60">{l}</p>
             <p className="font-display text-4xl font-extrabold text-brand-purple">{v}</p>
           </div>
         ))}
       </div>
-      <p className="mt-8 rounded-2xl bg-brand-purple-soft p-5 text-sm text-brand-ink/80">
+      <p className="mt-8  bg-brand-purple-soft p-5 text-sm text-brand-ink/80">
         Programs, consultations and books are edited in <code>src/lib/mockData.js</code> for now. They will become editable here once the backend is connected.
         Bookings are handled by Calendly.
       </p>
@@ -80,7 +80,7 @@ function BlogManager() {
   return (
     <div>
       <h2 className="text-2xl font-extrabold">Blog Posts</h2>
-      <form onSubmit={submit} className="mt-6 space-y-4 rounded-2xl bg-brand-mist p-6">
+      <form onSubmit={submit} className="mt-6 space-y-4  bg-brand-mist p-6">
         <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
           <input required className="input" placeholder="Title" value={form.title} onChange={set("title")} />
           <input className="input" placeholder="Category" value={form.category} onChange={set("category")} />
@@ -96,7 +96,7 @@ function BlogManager() {
               <Link to={`/blog/${p.id}`} className="font-bold hover:text-brand-purple">{p.title}</Link>
               <p className="text-sm text-brand-ink/60">{p.category} &middot; {p.date}</p>
             </div>
-            <button onClick={() => { removePost(p.id); toast("Post deleted"); }} aria-label={`Delete ${p.title}`} className="rounded-full p-2 text-brand-ink/50 transition hover:bg-brand-pink-soft hover:text-brand-pink"><Trash2 size={18} /></button>
+            <button onClick={() => { removePost(p.id); toast("Post deleted"); }} aria-label={`Delete ${p.title}`} className=" p-2 text-brand-ink/50 transition hover:bg-brand-pink-soft hover:text-brand-pink"><Trash2 size={18} /></button>
           </li>
         ))}
       </ul>
@@ -130,7 +130,7 @@ function BannerManager() {
   return (
     <div>
       <h2 className="text-2xl font-extrabold">Ad Banners</h2>
-      <div className="mt-4 rounded-2xl bg-brand-purple-soft p-5 text-sm text-brand-ink/80">
+      <div className="mt-4  bg-brand-purple-soft p-5 text-sm text-brand-ink/80">
         <p className="font-bold text-brand-purple">Banner rules (keeps it responsive on laptops and phones)</p>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>Shape: <strong>6:1</strong> (wide). Recommended size <strong>{R.width} x {R.height}px</strong>.</li>
@@ -139,7 +139,7 @@ function BannerManager() {
           <li>Keep text and logos in the centre; edges may be trimmed on narrow phones.</li>
         </ul>
       </div>
-      <div className="mt-6 grid gap-4 rounded-2xl bg-brand-mist p-6 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4  bg-brand-mist p-6 sm:grid-cols-2">
         <input className="input" placeholder="Banner title (for your reference)" value={title} onChange={(e) => setTitle(e.target.value)} />
         <input className="input" placeholder="Link when clicked, e.g. /what-we-do#programs" value={href} onChange={(e) => setHref(e.target.value)} />
         <input ref={fileRef} type="file" accept={R.types.join(",")} onChange={onFile} className="hidden" />
@@ -148,8 +148,8 @@ function BannerManager() {
       <p className="mt-6 text-sm text-brand-ink/60">Only one banner floats at a time. Switch one on to make it live.</p>
       <ul className="mt-3 space-y-4">
         {banners.map((b) => (
-          <li key={b.id} className="flex flex-wrap items-center gap-4 rounded-2xl border border-brand-purple/10 p-4">
-            <div className="aspect-[6/1] w-48 overflow-hidden rounded-lg bg-brand-gradient">
+          <li key={b.id} className="flex flex-wrap items-center gap-4  border border-brand-purple/10 p-4">
+            <div className="aspect-[6/1] w-48 overflow-hidden  bg-brand-purple">
               {b.image && <img src={b.image} alt="" className="h-full w-full object-cover" />}
             </div>
             <div className="min-w-0 flex-1">
@@ -160,7 +160,7 @@ function BannerManager() {
               <input type="checkbox" checked={b.active} onChange={() => toggleBanner(b.id)} className="h-4 w-4 accent-brand-purple" />
               {b.active ? "Live" : "Off"}
             </label>
-            <button onClick={() => { removeBanner(b.id); toast("Banner removed"); }} aria-label={`Delete ${b.title}`} className="rounded-full p-2 text-brand-ink/50 transition hover:bg-brand-pink-soft hover:text-brand-pink"><Trash2 size={18} /></button>
+            <button onClick={() => { removeBanner(b.id); toast("Banner removed"); }} aria-label={`Delete ${b.title}`} className=" p-2 text-brand-ink/50 transition hover:bg-brand-pink-soft hover:text-brand-pink"><Trash2 size={18} /></button>
           </li>
         ))}
       </ul>
@@ -175,22 +175,22 @@ export default function Dashboard() {
   return (
     <section className="min-h-screen bg-white pb-20 pt-28">
       <div className="container-x grid gap-8 lg:grid-cols-[240px_1fr]">
-        <aside className="h-fit rounded-3xl bg-brand-black p-5 text-white lg:sticky lg:top-28">
+        <aside className="h-fit  bg-brand-black p-5 text-white lg:sticky lg:top-28">
           <p className="text-xs font-bold uppercase tracking-widest text-brand-pink">Dashboard</p>
           <p className="mt-1 truncate font-bold">{user ? user.name : "Guest (demo)"}</p>
           <nav className="mt-5 flex gap-2 overflow-x-auto lg:flex-col" aria-label="Dashboard">
             {tabs.map(({ id, label, icon: I }) => (
               <button key={id} onClick={() => setTab(id)}
-                className={`flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-left font-bold transition ${tab === id ? "bg-brand-gradient" : "text-white/70 hover:bg-white/10"}`}>
+                className={`flex shrink-0 items-center gap-3  px-4 py-3 text-left font-bold transition ${tab === id ? "bg-brand-purple" : "text-white/70 hover:bg-white/10"}`}>
                 <I size={18} />{label}
               </button>
             ))}
-            <button onClick={() => { logout(); navigate("/"); }} className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-left font-bold text-white/70 hover:bg-white/10">
+            <button onClick={() => { logout(); navigate("/"); }} className="flex shrink-0 items-center gap-3  px-4 py-3 text-left font-bold text-white/70 hover:bg-white/10">
               <LogOut size={18} />Exit
             </button>
           </nav>
         </aside>
-        <div className="min-w-0 rounded-3xl border border-brand-purple/10 p-6 sm:p-8">
+        <div className="min-w-0  border border-brand-purple/10 p-6 sm:p-8">
           {tab === "overview" && <Overview />}
           {tab === "blog" && <BlogManager />}
           {tab === "banners" && <BannerManager />}
