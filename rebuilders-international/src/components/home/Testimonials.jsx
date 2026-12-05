@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Quote } from "lucide-react";
-import { testimonials } from "../../lib/mockData";
+import useContent from "../../hooks/useContent";
 import { img } from "../../lib/images";
 import Photo from "../Photo";
 import Parallax from "../Parallax";
@@ -9,12 +9,15 @@ import Reveal from "../Reveal";
 import { Burst, Star } from "../Doodles";
 
 export default function Testimonials() {
+  const { testimonials } = useContent();
   const [i, setI] = useState(0);
   useEffect(() => {
+    if (testimonials.length < 2) return;
     const t = setInterval(() => setI((n) => (n + 1) % testimonials.length), 6000);
     return () => clearInterval(t);
-  }, []);
-  const t = testimonials[i];
+  }, [testimonials.length]);
+  const t = testimonials[i % Math.max(testimonials.length, 1)];
+  if (!t) return null;
   return (
     <section className="relative overflow-hidden bg-brand-black py-24 text-white">
       <Parallax speed={60} className="absolute left-[8%] top-16"><Star /></Parallax>
@@ -26,8 +29,8 @@ export default function Testimonials() {
           </div>
         </Reveal>
         <Reveal from="right">
-          <h2 className="section-title">What Our <span className="text-brand-pink">Clients</span> Say</h2>
-          <Quote size={48} className="mt-8 text-brand-pink" />
+          <h2 className="section-title">What Our <span className="text-brand-purple-light">Clients</span> Say</h2>
+          <Quote size={48} className="mt-8 text-brand-purple-light" />
           <div className="min-h-[190px]">
             <AnimatePresence mode="wait">
               <motion.div key={t.id} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.4 }}>

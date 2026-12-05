@@ -1,10 +1,12 @@
-import { programs } from "../../lib/mockData";
+import useContent from "../../hooks/useContent";
 import { ProgramCard } from "../cards";
 import SectionHeading from "../SectionHeading";
 import Button from "../Button";
 import Reveal, { RevealItem, Stagger } from "../Reveal";
+import CardRow from "../CardRow";
 
 export default function FeaturedPrograms() {
+  const { programs } = useContent();
   return (
     <section className="bg-brand-mist py-24">
       <div className="container-x">
@@ -12,11 +14,11 @@ export default function FeaturedPrograms() {
           <SectionHeading pill="Featured Programs" title="Programs that" highlight="change trajectories" />
           <Reveal from="right"><Button to="/what-we-do#programs" variant="outline">View All Programs</Button></Reveal>
         </div>
-        <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <CardRow cols="md:grid-cols-2 lg:grid-cols-3" className="mt-12">
           {programs.slice(0, 3).map((p) => (
             <RevealItem key={p.id}><ProgramCard p={p} /></RevealItem>
           ))}
-        </Stagger>
+        </CardRow>
       </div>
     </section>
   );

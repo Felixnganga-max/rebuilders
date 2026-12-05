@@ -1,5 +1,5 @@
 import { CalendarCheck } from "lucide-react";
-import { calendly } from "../../lib/siteConfig";
+import useSettings from "../../hooks/useSettings";
 import useCalendly from "../../hooks/useCalendly";
 import Button from "../Button";
 import Parallax from "../Parallax";
@@ -10,6 +10,7 @@ import { Burst } from "../Doodles";
 
 export default function CTABanner() {
   const { open } = useCalendly();
+  const { calendly } = useSettings();
   return (
     <section className="px-5 py-16 sm:px-8">
       <Reveal>

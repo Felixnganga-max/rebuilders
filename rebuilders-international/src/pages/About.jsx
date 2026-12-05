@@ -4,6 +4,7 @@ import Photo from "../components/Photo";
 import PageHero from "../components/PageHero";
 import SectionHeading from "../components/SectionHeading";
 import Reveal, { RevealItem, Stagger } from "../components/Reveal";
+import CardRow from "../components/CardRow";
 import Parallax from "../components/Parallax";
 import Icon from "../components/Icon";
 import CTABanner from "../components/home/CTABanner";
@@ -12,7 +13,7 @@ import WhoWeServe from "../components/home/WhoWeServe";
 export default function About() {
   return (
     <>
-      <PageHero image={img.twoWomenChairs} pill="About Us" title="We are the" highlight="Rebuilders"text="A coaching, mentorship and training practice dedicated to helping people and organizations rebuild on stronger foundations." />
+      <PageHero image={img.twoWomenChairs} pill="About Us" title="We are the" highlight="Rebuilders" text="A coaching, mentorship and training practice dedicated to helping people and organizations rebuild on stronger foundations." />
 
       <section className="py-24">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2">
@@ -50,7 +51,7 @@ export default function About() {
       <section className="py-24">
         <div className="container-x">
           <SectionHeading center pill="Our Values" title="What we" highlight="stand for" />
-          <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <CardRow cols="md:grid-cols-2 lg:grid-cols-4" className="mt-12">
             {values.map((v) => (
               <RevealItem key={v.id}>
                 <div className="h-full  bg-brand-mist p-7 transition hover:-translate-y-2 hover:shadow-card">
@@ -60,7 +61,7 @@ export default function About() {
                 </div>
               </RevealItem>
             ))}
-          </Stagger>
+          </CardRow>
         </div>
       </section>
 

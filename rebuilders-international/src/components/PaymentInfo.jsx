@@ -1,12 +1,14 @@
 import { Banknote, Landmark, Smartphone, MessageCircle } from "lucide-react";
-import { payment, whatsappLink } from "../lib/siteConfig";
+import useSettings from "../hooks/useSettings";
 import Reveal, { RevealItem, Stagger } from "./Reveal";
+import CardRow from "./CardRow";
 import Button from "./Button";
 
 const icons = [Smartphone, Smartphone, Landmark];
 
 /** Static payment details. There is no payment integration on purpose. */
 export default function PaymentInfo({ id = "how-to-pay" }) {
+  const { payment, whatsappLink } = useSettings();
   return (
     <section id={id} className="scroll-mt-24 py-20">
       <div className="container-x">
@@ -15,7 +17,7 @@ export default function PaymentInfo({ id = "how-to-pay" }) {
             <div className="flex items-center gap-3 text-brand-purple"><Banknote /><span className="font-bold uppercase tracking-widest text-sm">How to pay</span></div>
             <h2 className="section-title mt-3">Pay directly, <span className="text-brand-purple">book with confidence</span></h2>
             <p className="mt-3 max-w-2xl text-brand-ink/70">{payment.intro}</p>
-            <Stagger className="mt-8 grid gap-5 md:grid-cols-3">
+            <CardRow cols="md:grid-cols-3" className="mt-8" bleed={false}>
               {payment.methods.map((m, i) => {
                 const I = icons[i] || Banknote;
                 return (
@@ -28,7 +30,7 @@ export default function PaymentInfo({ id = "how-to-pay" }) {
                   </RevealItem>
                 );
               })}
-            </Stagger>
+            </CardRow>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <p className="font-medium">{payment.proofNote}</p>
               <Button href={whatsappLink("Hello, I have made a payment. Here is my proof of payment.")} variant="outline">

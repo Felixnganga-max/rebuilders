@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
-import { whatsappLink } from "../lib/siteConfig";
+import useSettings from "../hooks/useSettings";
 
 export default function WhatsAppFloat() {
+  const { whatsappLink } = useSettings();
   return (
     <motion.a
       href={whatsappLink()}

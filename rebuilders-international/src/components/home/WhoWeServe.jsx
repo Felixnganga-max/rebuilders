@@ -5,6 +5,7 @@ import Parallax from "../Parallax";
 import { Star, Squiggle } from "../Doodles";
 import SectionHeading from "../SectionHeading";
 import { RevealItem, Stagger } from "../Reveal";
+import CardRow from "../CardRow";
 
 export default function WhoWeServe() {
   return (
@@ -13,7 +14,7 @@ export default function WhoWeServe() {
       <Parallax speed={-50} className="absolute left-[3%] bottom-16 hidden lg:block"><Squiggle /></Parallax>
       <div className="container-x relative">
         <SectionHeading center pill="Who We Serve" title="Built for every" highlight="season of growth" text="Whether you lead a company, are shaping your future or simply need a fresh start, there is a path for you." />
-        <Stagger className="mt-14 grid gap-6 md:grid-cols-3">
+        <CardRow cols="md:grid-cols-3" className="mt-14">
           {audiences.map((a) => (
             <RevealItem key={a.id}>
               <div className="group h-full overflow-hidden bg-brand-mist text-center transition hover:-translate-y-2 hover:bg-brand-black hover:text-white hover:shadow-card">
@@ -28,7 +29,7 @@ export default function WhoWeServe() {
               </div>
             </RevealItem>
           ))}
-        </Stagger>
+        </CardRow>
       </div>
     </section>
   );

@@ -1,10 +1,12 @@
-import { books } from "../../lib/mockData";
+import useContent from "../../hooks/useContent";
 import { BookCard } from "../cards";
 import SectionHeading from "../SectionHeading";
 import Button from "../Button";
 import Reveal, { RevealItem, Stagger } from "../Reveal";
+import CardRow from "../CardRow";
 
 export default function BooksStrip() {
+  const { books } = useContent();
   return (
     <section className="bg-brand-mist py-24">
       <div className="container-x">
@@ -12,9 +14,9 @@ export default function BooksStrip() {
           <SectionHeading pill="Books" title="Read, reflect," highlight="rebuild" />
           <Reveal from="right"><Button to="/books" variant="outline">Shop All Books</Button></Reveal>
         </div>
-        <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <CardRow cols="md:grid-cols-2 lg:grid-cols-4" className="mt-12">
           {books.map((b) => <RevealItem key={b.id}><BookCard b={b} /></RevealItem>)}
-        </Stagger>
+        </CardRow>
       </div>
     </section>
   );

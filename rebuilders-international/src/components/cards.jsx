@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { CalendarCheck, Clock, MapPin, ArrowRight } from "lucide-react";
-import { calendly, whatsappLink } from "../lib/siteConfig";
+import useSettings from "../hooks/useSettings";
 import useCalendly from "../hooks/useCalendly";
 import Button from "./Button";
 import Photo from "./Photo";
 
 export function ProgramCard({ p }) {
   const { open } = useCalendly();
+  const { calendly } = useSettings();
   return (
     <article className="group flex h-full flex-col overflow-hidden  bg-white shadow-card transition hover:-translate-y-2">
       <div className="relative">
@@ -30,6 +31,7 @@ export function ProgramCard({ p }) {
 }
 
 export function BookCard({ b }) {
+  const { whatsappLink } = useSettings();
   return (
     <article className="group flex h-full flex-col  bg-white p-5 shadow-card transition hover:-translate-y-2">
       <div className="relative grid aspect-[3/4] place-items-center overflow-hidden bg-brand-black p-6 text-center text-white">

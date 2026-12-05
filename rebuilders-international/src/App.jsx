@@ -16,7 +16,12 @@ import BlogPost from "./pages/BlogPost";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
+import DashboardLayout from "./pages/dashboard/DashboardLayout";
+import Overview from "./pages/dashboard/Overview";
+import ResourceManager from "./pages/dashboard/ResourceManager";
+import BannerManager from "./pages/dashboard/BannerManager";
+import SettingsPage from "./pages/dashboard/SettingsPage";
+import { resourceList } from "./pages/dashboard/resources";
 import NotFound from "./pages/NotFound";
 
 function Page({ children }) {
@@ -34,6 +39,27 @@ function Page({ children }) {
 
 export default function App() {
   const location = useLocation();
+
+  // The dashboard is a standalone app shell: no public navbar, footer, ad banner or WhatsApp button.
+  if (location.pathname.startsWith("/dashboard")) {
+    return (
+      <>
+        <RouteEffects />
+        <Routes>
+          <Route path="/dashboard" element={<DashboardLayout />}>
+            <Route index element={<Overview />} />
+            {resourceList.map((r) => (
+              <Route key={r.key} path={r.path} element={<ResourceManager key={r.key} config={r} />} />
+            ))}
+            <Route path="banners" element={<BannerManager />} />
+            <Route path="settings" element={<SettingsPage />} />
+          </Route>
+        </Routes>
+        <Toaster position="top-right" toastOptions={{ style: { fontFamily: "DM Sans", fontWeight: 600 } }} />
+      </>
+    );
+  }
+
   return (
     <>
       <RouteEffects />
@@ -48,7 +74,6 @@ export default function App() {
           <Route path="/about" element={<Page><About /></Page>} />
           <Route path="/contact" element={<Page><Contact /></Page>} />
           <Route path="/login" element={<Page><Login /></Page>} />
-          <Route path="/dashboard" element={<Page><Dashboard /></Page>} />
           <Route path="*" element={<Page><NotFound /></Page>} />
         </Routes>
       </AnimatePresence>

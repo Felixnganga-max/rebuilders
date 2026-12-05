@@ -1,7 +1,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
-import { site, socials, whatsappLink } from "../lib/siteConfig";
+import useSettings from "../hooks/useSettings";
 import { img } from "../lib/images";
 import PageHero from "../components/PageHero";
 import Reveal from "../components/Reveal";
@@ -10,6 +10,7 @@ import Icon from "../components/Icon";
 import PaymentInfo from "../components/PaymentInfo";
 
 export default function Contact() {
+  const { site, socials, whatsappLink } = useSettings();
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -28,7 +29,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero image={img.meetingTable} pill="Contact"title="Let's start a" highlight="conversation" text="Questions about a program, a booking or a book order? Reach out and we will respond quickly." />
+      <PageHero image={img.meetingTable} pill="Contact" title="Let's start a" highlight="conversation" text="Questions about a program, a booking or a book order? Reach out and we will respond quickly." />
       <section className="py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <Reveal from="left" className="space-y-5">

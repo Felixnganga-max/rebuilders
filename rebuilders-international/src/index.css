@@ -23,7 +23,7 @@
     @apply inline-flex items-center gap-2 bg-brand-purple-soft px-4 py-1.5 text-sm font-bold text-brand-purple;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2  bg-brand-purple px-6 py-3 font-bold text-white shadow-card transition hover:bg-brand-purple-dark hover:shadow-glow;
+    @apply inline-flex items-center justify-center gap-2 bg-brand-pink px-6 py-3 font-bold text-white shadow-card transition hover:bg-brand-pink-dark hover:shadow-glow;
   }
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2  border-2 border-brand-purple px-6 py-3 font-bold text-brand-purple transition-colors hover:bg-brand-purple hover:text-white;
@@ -43,4 +43,13 @@
   html {
     scroll-behavior: auto;
   }
+}
+
+/* hide the scrollbar on swipeable card rows (still scrollable by touch / trackpad) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

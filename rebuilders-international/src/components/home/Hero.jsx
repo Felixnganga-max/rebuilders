@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { CalendarCheck, Sparkles, Users } from "lucide-react";
 import { img } from "../../lib/images";
 import Photo from "../Photo";
-import { calendly } from "../../lib/siteConfig";
+import useSettings from "../../hooks/useSettings";
 import useCalendly from "../../hooks/useCalendly";
 import Button from "../Button";
 import Parallax, { Float } from "../Parallax";
@@ -16,6 +16,7 @@ const pop = (delay) => ({ initial: { opacity: 0, scale: 0.4 }, animate: { opacit
 
 export default function Hero() {
   const { open } = useCalendly();
+  const { calendly } = useSettings();
   return (
     <section className="relative overflow-hidden bg-brand-mist pb-20 pt-32 lg:pt-36">
       <Parallax speed={80} className="absolute left-[44%] top-32 hidden lg:block"><Dots /></Parallax>
@@ -45,7 +46,7 @@ export default function Hero() {
           <motion.div {...fromTop(0.9)} className="absolute -left-2 top-24 sm:-left-10">
             <Float duration={4}>
               <div className=" bg-white p-4 shadow-card">
-                <span className="grid h-11 w-11 place-items-center bg-brand-pink-soft text-brand-pink"><Users size={20} /></span>
+                <span className="grid h-11 w-11 place-items-center bg-brand-purple-soft text-brand-purple"><Users size={20} /></span>
                 <p className="mt-2 text-xs text-brand-ink/60">Lives Impacted</p>
                 <p className="font-display text-2xl font-extrabold">2.5K+</p>
               </div>

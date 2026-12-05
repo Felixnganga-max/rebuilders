@@ -108,7 +108,7 @@ export default function Navbar() {
       <div className="container-x flex items-center justify-between gap-4">
         {/* Logo = Home */}
         <Link to="/" aria-label={`${site.name} home`} className="flex items-center gap-2.5">
-          <span className="grid h-10 w-10 place-items-center  bg-brand-black font-display text-lg font-extrabold text-brand-pink">
+          <span className="grid h-10 w-10 place-items-center  bg-brand-black font-display text-lg font-extrabold text-white">
             R
           </span>
           <span className="leading-none">
@@ -152,7 +152,7 @@ export default function Navbar() {
             <ServiceItems />
           </Dropdown>
           <Link
-            to="/login"
+            to={isAuthenticated ? "/dashboard" : "/login"}
             aria-label={isAuthenticated ? "Open dashboard" : "Log in"}
             className="grid h-11 w-11 place-items-center border border-brand-purple/20 text-brand-ink transition hover:bg-brand-purple hover:text-white"
           >

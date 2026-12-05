@@ -30,3 +30,18 @@ All placeholder photos are Unsplash links listed in `src/lib/images.js`. To use 
 
 ## Style rules
 Sharp corners everywhere and solid colours only (no gradients). Colors live in `tailwind.config.js`.
+
+## Dashboard (`/dashboard`)
+
+A standalone admin area with its own sidebar and top bar (no public navbar or footer), plus "Back to website" and "Log out".
+
+- Programs, Consultations, Counseling topics, Books, Blog posts and Testimonials: add, edit, delete, search. Driven by `src/pages/dashboard/resources.js`, so a new managed list is a config entry.
+- Ad banners: upload (6:1, min 900px wide, max 2MB, PNG/JPG/WebP), one live at a time.
+- Site settings: contact details, hours, Calendly links, social links, counseling details and payment instructions.
+- All content lives in `src/context/ContentContext.jsx`, seeded from `src/lib/mockData.js` and `src/lib/siteConfig.js`, and is saved in the browser's localStorage (key `rebuilders-content-v2`) until a backend is connected. "Reset everything" in Site settings restores the samples.
+- About Us, services, audiences, stats and values are not dashboard-editable.
+
+## Layout notes
+
+- `src/components/CardRow.jsx`: card groups swipe horizontally one by one on phones and become a grid from `md` up.
+- Colour rule: pink is only for primary CTA buttons, highlights and hover accents. Text is black, white or purple.
