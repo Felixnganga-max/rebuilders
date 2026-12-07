@@ -1,71 +1,114 @@
-import { motion } from "framer-motion";
-import { CalendarCheck, Sparkles, Users } from "lucide-react";
-import { img } from "../../lib/images";
-import Photo from "../Photo";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, CalendarCheck } from "lucide-react";
 import useSettings from "../../hooks/useSettings";
 import useCalendly from "../../hooks/useCalendly";
 import Button from "../Button";
-import Parallax, { Float } from "../Parallax";
-import { Burst, Dots, Squiggle, Star } from "../Doodles";
+import { assets } from "../../assets/assets";
 
-// Everything on the hero is hidden at first and flies in from a different side.
-const fromLeft = (delay) => ({ initial: { opacity: 0, x: -120 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] } });
-const fromTop = (delay) => ({ initial: { opacity: 0, y: -100 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] } });
-const fromRight = (delay) => ({ initial: { opacity: 0, x: 120 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] } });
-const pop = (delay) => ({ initial: { opacity: 0, scale: 0.4 }, animate: { opacity: 1, scale: 1 }, transition: { type: "spring", stiffness: 200, damping: 14, delay } });
+// One entry per image. When your third image is ready, add:
+// { src: assets.reb3, label: "Training", position: "center" }
+// `position` is the focal point so faces don't get cropped (e.g. "center 30%").
+const slides = [
+  { src: assets.reb1, label: "Coaching", position: "center 30%" },
+  { src: assets.reb2, label: "Mentorship", position: "center 40%" },
+   { src: assets.reb3, label: "Corporate Training", position: "center 30%" },
+];
+
+const DURATION = 6000; // ms per slide
+const pad = (n) => String(n).padStart(2, "0");
+
+const rise = (delay) => ({
+  initial: { opacity: 0, y: 40 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] },
+});
 
 export default function Hero() {
   const { open } = useCalendly();
   const { calendly } = useSettings();
-  return (
-    <section className="relative overflow-hidden bg-brand-mist pb-20 pt-32 lg:pt-36">
-      <Parallax speed={80} className="absolute left-[44%] top-32 hidden lg:block"><Dots /></Parallax>
+  const [active, setActive] = useState(0);
 
-      <div className="container-x relative grid items-center gap-12 lg:grid-cols-2">
+  // Auto-advance. Clicking a tab changes `active`, which restarts the timer.
+  useEffect(() => {
+    const id = setTimeout(() => setActive((i) => (i + 1) % slides.length), DURATION);
+    return () => clearTimeout(id);
+  }, [active]);
+
+  return (
+    <section className="bg-brand-mist px-3 pb-10 pt-24 lg:px-4 lg:pt-28">
+      <div className="relative h-[620px] overflow-hidden rounded-3xl bg-brand-black md:h-[700px]">
+        {/* Background images: slow crossfade with a gentle zoom-out */}
+        <AnimatePresence>
+          <motion.img
+            key={active}
+            src={slides[active].src}
+            alt="Rebuilders International"
+            style={{ objectPosition: slides[active].position }}
+            className="absolute inset-0 h-full w-full object-cover"
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.4, ease: "easeOut" }}
+          />
+        </AnimatePresence>
+
+        {/* Soft overlay so the text stays readable */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+
         {/* Text */}
-        <div>
-          <motion.span {...fromLeft(0.1)} className="pill"><Sparkles size={14} /> Coaching, Mentorship &amp; Training</motion.span>
-          <motion.h1 {...fromLeft(0.25)} className="mt-5 text-5xl font-extrabold leading-[1.05] sm:text-6xl lg:text-7xl">
-            Rebuild Your <span className="text-brand-purple">Purpose,</span> Lead With Power
+        <div className="relative z-10 flex h-full flex-col justify-end p-6 pb-32 sm:p-10 sm:pb-36 lg:p-14 lg:pb-36">
+          <motion.h1 {...rise(0.2)} className="max-w-3xl text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+            Rebuild Your <span className="text-brand-purple-soft">Purpose,</span> Lead With Power
           </motion.h1>
-          <motion.p {...fromLeft(0.4)} className="mt-6 max-w-xl text-lg text-brand-ink/70">
+          <motion.p {...rise(0.35)} className="mt-5 max-w-xl text-base text-white/85 sm:text-lg">
             Virtual and in-person training, one-on-one coaching, consultations and counseling with Doris, for corporates, students and individuals ready for real change.
           </motion.p>
-          <motion.div {...fromTop(0.55)} className="mt-8 flex flex-wrap gap-4">
+          <motion.div {...rise(0.5)} className="mt-7 flex items-center gap-2">
             <Button onClick={() => open(calendly.general)}><CalendarCheck size={18} /> Book a Session</Button>
-            <Button to="/what-we-do" variant="outline">Explore What We Do</Button>
+            <Link
+              to="/what-we-do"
+              aria-label="Explore What We Do"
+              className="grid h-12 w-12 place-items-center rounded-full bg-white text-brand-ink transition hover:bg-brand-purple hover:text-white"
+            >
+              <ArrowUpRight size={20} />
+            </Link>
           </motion.div>
         </div>
 
-        {/* Visual */}
-        <div className="relative mx-auto h-[460px] w-full max-w-md sm:h-[540px]">
-          <motion.div {...fromRight(0.3)} className="absolute inset-x-6 bottom-0 top-8 border-8 border-white bg-brand-purple shadow-card">
-            <Photo src={img.coach} alt="Coach presenting at a whiteboard" className="h-full w-full" />
-          </motion.div>
-
-          <motion.div {...fromTop(0.9)} className="absolute -left-2 top-24 sm:-left-10">
-            <Float duration={4}>
-              <div className=" bg-white p-4 shadow-card">
-                <span className="grid h-11 w-11 place-items-center bg-brand-purple-soft text-brand-purple"><Users size={20} /></span>
-                <p className="mt-2 text-xs text-brand-ink/60">Lives Impacted</p>
-                <p className="font-display text-2xl font-extrabold">2.5K+</p>
-              </div>
-            </Float>
-          </motion.div>
-          <motion.div {...fromRight(1.1)} className="absolute -right-2 bottom-20 sm:-right-8">
-            <Float duration={5} delay={0.6}>
-              <div className=" bg-brand-black p-4 text-white shadow-card">
-                <span className="grid h-11 w-11 place-items-center bg-brand-purple"><Sparkles size={20} /></span>
-                <p className="mt-2 text-xs text-white/60">Years Coaching</p>
-                <p className="font-display text-2xl font-extrabold">10+</p>
-              </div>
-            </Float>
-          </motion.div>
-
-          <motion.div {...pop(1.3)} className="absolute right-0 top-0"><Parallax speed={40}><Star /></Parallax></motion.div>
-          <motion.div {...pop(1.4)} className="absolute -left-4 bottom-10"><Parallax speed={-40}><Squiggle /></Parallax></motion.div>
-          <motion.div {...pop(1.5)} className="absolute left-1/3 -top-2"><Float><Burst /></Float></motion.div>
+        {/* Vertical slide indicator */}
+        <div className="absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-3 text-xs font-medium text-white/80 md:flex lg:right-8">
+          <span>{pad(active + 1)}</span>
+          <div className="relative h-24 w-px overflow-hidden bg-white/30">
+            <motion.span
+              key={active}
+              className="absolute left-0 top-0 w-full bg-white"
+              initial={{ height: "0%" }}
+              animate={{ height: "100%" }}
+              transition={{ duration: DURATION / 1000, ease: "linear" }}
+            />
+          </div>
+          <span>{pad(slides.length)}</span>
         </div>
+
+        {/* Frosted glass tabs: see-through, with a blur of the image behind */}
+        <motion.div {...rise(0.7)} className="absolute inset-x-4 bottom-4 z-10 flex gap-2 sm:inset-x-8 sm:bottom-8 sm:gap-4 lg:inset-x-14">
+          {slides.map((s, i) => (
+            <button
+              key={s.label}
+              onClick={() => setActive(i)}
+              className={`flex-1 rounded-2xl border px-4 py-4 text-left text-[11px] font-semibold uppercase tracking-wider backdrop-blur-md transition sm:px-6 sm:py-5 sm:text-xs ${
+                active === i
+                  ? "border-white bg-white/90 text-brand-ink shadow-card"
+                  : "border-white/30 bg-white/15 text-white hover:bg-white/25"
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </motion.div>
       </div>
     </section>
   );
