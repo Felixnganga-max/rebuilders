@@ -1,0 +1,309 @@
+{
+  "programs": [
+    {
+      "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=75",
+      "title": "Leadership Rebuild",
+      "tag": "Corporate",
+      "mode": "Virtual & Physical",
+      "duration": "8 weeks",
+      "price": "KES 25,000",
+      "text": "A practical program for managers and teams on vision, communication and accountability."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1759852692971-a2abc6799cbd?auto=format&fit=crop&w=900&q=75",
+      "title": "Youth Purpose Mentorship",
+      "tag": "Students",
+      "mode": "Physical",
+      "duration": "6 weeks",
+      "price": "KES 5,000",
+      "text": "Helping students discover strengths, set goals and build confidence for life after school."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=1000&q=75",
+      "title": "Rebuild Your Life Coaching",
+      "tag": "General",
+      "mode": "Virtual",
+      "duration": "10 weeks",
+      "price": "KES 15,000",
+      "text": "Guided coaching to reset habits, mindset and direction in any season of life."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1529932398402-e0b30f66a559?auto=format&fit=crop&w=900&q=75",
+      "title": "Marriage and Family Foundations",
+      "tag": "General",
+      "mode": "Virtual & Physical",
+      "duration": "4 weeks",
+      "price": "KES 8,000",
+      "text": "Tools for communication, trust and shared vision at home."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=75",
+      "title": "Workplace Wellness Workshop",
+      "tag": "Corporate",
+      "mode": "Physical",
+      "duration": "1 day",
+      "price": "KES 60,000",
+      "text": "A one day workshop on stress, burnout and healthy team culture."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1594750852563-5ed8e0421d40?auto=format&fit=crop&w=900&q=75",
+      "title": "Career Launchpad",
+      "tag": "Students",
+      "mode": "Virtual",
+      "duration": "4 weeks",
+      "price": "KES 3,500",
+      "text": "CV, interviews, personal branding and first-job readiness."
+    }
+  ],
+  "consultations": [
+    {
+      "image": "https://images.unsplash.com/photo-1522881193457-37ae97c905bf?auto=format&fit=crop&w=900&q=75",
+      "title": "Career Direction",
+      "duration": "45 min",
+      "price": "KES 3,000",
+      "icon": "Compass",
+      "text": "Clarify your next move and build a plan around it."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=75",
+      "title": "Leadership and Team Issues",
+      "duration": "60 min",
+      "price": "KES 5,000",
+      "icon": "Users",
+      "text": "Work through conflict, performance or culture challenges."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1542353436-312f0e1f67ff?auto=format&fit=crop&w=900&q=75",
+      "title": "Personal Growth Planning",
+      "duration": "45 min",
+      "price": "KES 3,000",
+      "icon": "Sprout",
+      "text": "Set goals and habits that stick."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=75",
+      "title": "Relationships and Family",
+      "duration": "60 min",
+      "price": "KES 4,000",
+      "icon": "Heart",
+      "text": "Guidance on communication and healthy boundaries."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1758876203324-8ec35719f7a7?auto=format&fit=crop&w=900&q=75",
+      "title": "Business Mindset",
+      "duration": "45 min",
+      "price": "KES 4,000",
+      "icon": "Briefcase",
+      "text": "Rethink focus, decisions and growth as a founder."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=900&q=75",
+      "title": "Life Transitions",
+      "duration": "60 min",
+      "price": "KES 4,000",
+      "icon": "Route",
+      "text": "Navigate change, loss, relocation or a fresh start."
+    }
+  ],
+  "counseling": [
+    {
+      "title": "Stress and Burnout",
+      "icon": "BatteryLow",
+      "text": "Recover your energy and find sustainable rhythms."
+    },
+    {
+      "title": "Grief and Loss",
+      "icon": "CloudRain",
+      "text": "Gentle support through bereavement and change."
+    },
+    {
+      "title": "Relationship Counseling",
+      "icon": "HeartHandshake",
+      "text": "For couples, families and close relationships."
+    },
+    {
+      "title": "Anxiety and Overwhelm",
+      "icon": "Wind",
+      "text": "Practical tools to feel grounded again."
+    },
+    {
+      "title": "Self-worth and Confidence",
+      "icon": "Sparkles",
+      "text": "Rebuild how you see yourself."
+    }
+  ],
+  "books": [
+    {
+      "image": "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=700&q=75",
+      "title": "Rebuild: Start From the Foundation",
+      "price": "KES 1,500",
+      "tag": "Bestseller",
+      "blurb": "A practical guide to rebuilding your life from the inside out."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=75",
+      "title": "The Quiet Leader",
+      "price": "KES 1,800",
+      "tag": "New",
+      "blurb": "Leading with presence, humility and clarity."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=700&q=75",
+      "title": "Whole Again",
+      "price": "KES 1,200",
+      "tag": "",
+      "blurb": "Stories and steps for healing after loss."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=700&q=75",
+      "title": "Raising Purpose",
+      "price": "KES 1,400",
+      "tag": "",
+      "blurb": "Mentoring young people toward meaningful lives."
+    }
+  ],
+  "posts": [
+    {
+      "image": "https://images.unsplash.com/photo-1512238972088-8acb84db0771?auto=format&fit=crop&w=900&q=75",
+      "title": "Five habits of people who rebuild well",
+      "category": "Growth",
+      "date": "2026-11-20",
+      "readTime": "5 min read",
+      "excerpt": "Rebuilding is rarely dramatic. It is usually five small habits repeated daily.",
+      "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1511376979163-f804dff7ad7b?auto=format&fit=crop&w=900&q=75",
+      "title": "Why mentorship beats motivation",
+      "category": "Mentorship",
+      "date": "2026-11-05",
+      "readTime": "4 min read",
+      "excerpt": "Motivation fades by Thursday. A mentor is still there on Friday.",
+      "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1462926703708-44ab9e271d97?auto=format&fit=crop&w=900&q=75",
+      "title": "Burnout is not a badge of honour",
+      "category": "Wellness",
+      "date": "2026-10-18",
+      "readTime": "6 min read",
+      "excerpt": "How leaders can recognise burnout early, in themselves and their teams.",
+      "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Amani W.",
+      "role": "HR Director",
+      "quote": "Doris rebuilt our leadership team's trust in each other. The change was visible within weeks."
+    },
+    {
+      "name": "Brian K.",
+      "role": "University Student",
+      "quote": "The mentorship gave me direction I did not have. I now know where I am going."
+    },
+    {
+      "name": "Grace M.",
+      "role": "Entrepreneur",
+      "quote": "Her counseling sessions helped me through the hardest year of my life. I am whole again."
+    }
+  ],
+  "banners": [
+    {
+      "title": "Early bird: Leadership Rebuild",
+      "image": "",
+      "href": "/what-we-do#programs",
+      "active": true
+    }
+  ],
+  "settings": {
+    "site": {
+      "name": "Rebuilders International",
+      "tagline": "Rebuilding lives, leaders and organizations",
+      "email": "hello@rebuilders.example",
+      "phone": "+254 701 841 158",
+      "whatsapp": "254701841158",
+      "location": "Nairobi, Kenya",
+      "hours": [
+        {
+          "days": "Mon - Fri",
+          "time": "8:00 AM - 5:00 PM"
+        },
+        {
+          "days": "Saturday",
+          "time": "9:00 AM - 1:00 PM"
+        },
+        {
+          "days": "Sunday",
+          "time": "Closed"
+        }
+      ]
+    },
+    "calendly": {
+      "programs": "https://calendly.com/your-account/program-enrolment",
+      "consultations": "https://calendly.com/your-account/consultation",
+      "counseling": "https://calendly.com/your-account/counseling-session",
+      "general": "https://calendly.com/your-account"
+    },
+    "socials": [
+      {
+        "id": "facebook",
+        "label": "Facebook",
+        "href": "https://facebook.com/rebuilders"
+      },
+      {
+        "id": "instagram",
+        "label": "Instagram",
+        "href": "https://instagram.com/rebuilders"
+      },
+      {
+        "id": "youtube",
+        "label": "YouTube",
+        "href": "https://youtube.com/@rebuilders"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "href": "https://linkedin.com/company/rebuilders"
+      },
+      {
+        "id": "twitter",
+        "label": "X / Twitter",
+        "href": "https://x.com/rebuilders"
+      }
+    ],
+    "payment": {
+      "intro": "We do not process payments on this website. Please pay using one of the options below, then send your proof of payment so we can confirm your booking or order.",
+      "methods": [
+        {
+          "label": "M-Pesa Paybill",
+          "lines": [
+            "Business No: 000000",
+            "Account: Your full name"
+          ]
+        },
+        {
+          "label": "M-Pesa Till",
+          "lines": [
+            "Till No: 000000"
+          ]
+        },
+        {
+          "label": "Bank Transfer",
+          "lines": [
+            "Bank: Example Bank",
+            "Account Name: Rebuilders International",
+            "Account No: 0000000000"
+          ]
+        }
+      ],
+      "proofNote": "Send proof of payment to our WhatsApp number or email."
+    },
+    "counseling": {
+      "duration": "50 min",
+      "price": "KES 3,500",
+      "modes": "Virtual or in person",
+      "note": "All counseling sessions are private and confidential."
+    }
+  }
+}
