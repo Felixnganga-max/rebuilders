@@ -26,21 +26,21 @@ export const audiences = [
 
 export const services = [
   {
-    id: "programs", image: img.penTable,
+    id: "programs", image: assets.reb16,
     title: "Programs",
     path: "/what-we-do#programs",
     icon: "Layers",
     text: "Structured training and mentorship programs, virtual or in person.",
   },
   {
-    id: "consultations", image: img.twoWomenLaptop,
+    id: "consultations", image:assets.reb6,
     title: "Consultations",
     path: "/what-we-do#consultations",
     icon: "MessagesSquare",
     text: "One-on-one expert sessions to work through a specific challenge.",
   },
   {
-    id: "counseling", image: img.therapy,
+    id: "counseling", image: assets.reb8,
     title: "Counseling Sessions",
     path: "/what-we-do#counseling",
     icon: "HeartHandshake",

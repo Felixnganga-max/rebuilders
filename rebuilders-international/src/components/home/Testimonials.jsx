@@ -2,12 +2,11 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Quote } from "lucide-react";
 import useContent from "../../hooks/useContent";
-import { img } from "../../lib/images";
 import Photo from "../Photo";
 import Parallax from "../Parallax";
 import Reveal from "../Reveal";
 import { Burst, Star } from "../Doodles";
-
+import { assets } from "../../assets/assets";
 export default function Testimonials() {
   const { testimonials } = useContent();
   const [i, setI] = useState(0);
@@ -25,7 +24,7 @@ export default function Testimonials() {
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-2">
         <Reveal from="left" className="mx-auto">
           <div className="border-8 border-brand-purple">
-            <Photo src={img.portrait} alt="Client portrait" className="h-80 w-72 sm:h-[28rem] sm:w-96" />
+            <Photo src={assets.st} alt="Client portrait" className="h-80 w-72 sm:h-[28rem] sm:w-96" />
           </div>
         </Reveal>
         <Reveal from="right">

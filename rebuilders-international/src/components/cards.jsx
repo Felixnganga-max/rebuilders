@@ -12,7 +12,7 @@ export function ProgramCard({ p }) {
     <article className="group flex h-full flex-col overflow-hidden  bg-white shadow-card transition hover:-translate-y-2">
       <div className="relative">
         <Photo src={p.image} alt={p.title} className="h-48 w-full" imgClassName="transition duration-500 group-hover:scale-105" />
-        <span className="absolute left-4 top-4 bg-white px-3 py-1 text-xs font-extrabold text-brand-purple">{p.tag}</span>
+        {/* <span className="absolute left-4 top-4 bg-white px-3 py-1 text-xs font-extrabold text-brand-purple">{p.tag}</span> */}
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap gap-4 text-sm text-brand-ink/70">

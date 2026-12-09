@@ -7,6 +7,7 @@ import { site } from "../lib/siteConfig";
 import useAuth from "../hooks/useAuth";
 import Button from "./Button";
 import Icon from "./Icon";
+import { assets } from "../assets/assets";
 
 const links = [
   { to: "/books", label: "Books" },
@@ -107,15 +108,14 @@ export default function Navbar() {
     >
       <div className="container-x flex items-center justify-between gap-4">
         {/* Logo = Home */}
-        <Link to="/" aria-label={`${site.name} home`} className="flex items-center gap-2.5">
-          <span className="grid h-10 w-10 place-items-center  bg-brand-black font-display text-lg font-extrabold text-white">
-            R
-          </span>
-          <span className="leading-none">
-            <span className="block font-display text-lg font-extrabold">Rebuilders</span>
-            <span className="block text-[10px] font-bold uppercase tracking-[0.25em] text-brand-purple">International</span>
-          </span>
-        </Link>
+   {/* Logo = Home */}
+<Link to="/" aria-label={`${site.name} home`} className="flex items-center">
+  <img
+    src={assets.logo}
+    alt={`${site.name} logo`}
+    className={`w-auto object-contain transition-all duration-300 ${scrolled ? "h-10" : "h-12"}`}
+  />
+</Link>
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">

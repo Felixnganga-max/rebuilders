@@ -16,7 +16,7 @@ export default function PaymentInfo({ id = "how-to-pay" }) {
         <Reveal>
           <div className=" bg-brand-mist p-8 sm:p-12">
             <div className="flex items-center gap-3 text-brand-purple"><Banknote /><span className="font-bold uppercase tracking-widest text-sm">How to pay</span></div>
-            <h2 className="section-title mt-3">Pay directly, <span className="text-brand-purple">book with confidence</span></h2>
+            <h2 className="section-title mt-3">Pay directly <span className="text-brand-purple">Select your preferred payment method</span></h2>
             <p className="mt-3 max-w-2xl text-brand-ink/70">{payment.intro}</p>
             <CardRow cols="md:grid-cols-3" className="mt-8" bleed={false}>
               {payment.methods.map((m, i) => {

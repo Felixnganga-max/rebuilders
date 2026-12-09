@@ -5,7 +5,8 @@ import reb6 from "./reb6.png"
 import coach from "./coach.jpeg"
 import reb5 from "./reb5.png"
 import reb8 from "./reb8.png"
-
+import logo from "./logo.png"
+import st from "./st.png"
 
 
 import reb9 from "./reb9.png"
@@ -17,5 +18,5 @@ import reb15 from "./reb15.png"
 import reb16 from "./reb16.png"
 import reb18 from "./reb18.png"
 export const assets = {
-    reb1, reb2, reb3, reb5, coach,reb6, reb8, reb9, reb10, reb11, reb12, reb13, reb15,reb16,reb18
+    reb1, reb2, reb3, reb5, coach,reb6, reb8, reb9, reb10, reb11, reb12, reb13, reb15,reb16,reb18, logo, st
 }
