@@ -1,6 +1,6 @@
 // Single place that talks to the backend. Set VITE_API_URL in the front end .env
 // (see .env.example). The login token is kept in localStorage and sent as a Bearer header.
-const BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
+const BASE = ("https://rebuilders-five.vercel.app/api").replace(/\/$/, "");
 const KEY = "rebuilders-token";
 
 export const getToken = () => {
