@@ -9,5 +9,6 @@ export default function useSettings() {
       `https://wa.me/${String(settings.site.whatsapp || "").replace(/\D/g, "")}?text=${encodeURIComponent(message)}`,
     [settings.site.whatsapp]
   );
-  return { ...settings, whatsappLink };
+  const hasWhatsapp = String(settings.site.whatsapp || "").replace(/\D/g, "").length > 5;
+  return { ...settings, whatsappLink, hasWhatsapp };
 }

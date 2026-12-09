@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { Trash2, Upload } from "lucide-react";
 import useContent from "../../hooks/useContent";
@@ -31,6 +31,21 @@ function validateBanner(file, dims) {
   return "";
 }
 
+/** Text field that edits locally and saves to the server when you click away (not on every keystroke). */
+function EditableText({ value, onSave, label, className }) {
+  const [text, setText] = useState(value);
+  useEffect(() => setText(value), [value]);
+  return (
+    <input
+      className={className}
+      value={text}
+      aria-label={label}
+      onChange={(e) => setText(e.target.value)}
+      onBlur={() => text.trim() && text !== value && onSave(text)}
+    />
+  );
+}
+
 export default function BannerManager() {
   const { banners, addBanner, removeBanner, toggleBanner, updateItem } = useContent();
   const [title, setTitle] = useState("");
@@ -46,15 +61,16 @@ export default function BannerManager() {
       const dims = await readImage(file);
       const err = validateBanner(file, dims);
       if (err) return toast.error(err);
-      addBanner({ title: title || file.name, href: href || "/", image: dims.src });
+      await addBanner({ title: title || file.name, href: href || "/", image: dims.src });
       setTitle("");
       toast.success("Banner uploaded and set live");
-    } catch {
-      toast.error("Could not read that image.");
+    } catch (err) {
+      toast.error(err.message || "Could not read that image.");
     }
   };
 
   const live = banners.find((b) => b.active);
+  const run = (promise, ok) => promise.then(() => ok && toast.success(ok)).catch((e) => toast.error(e.message));
 
   return (
     <>
@@ -107,21 +123,21 @@ export default function BannerManager() {
                   {b.image && <img src={b.image} alt="" className="h-full w-full object-cover" />}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <input
+                  <EditableText
                     className="w-full truncate bg-transparent font-bold outline-none focus:underline"
                     value={b.title}
-                    aria-label="Banner name"
-                    onChange={(e) => updateItem("banners", b.id, { title: e.target.value })}
+                    label="Banner name"
+                    onSave={(v) => run(updateItem("banners", b.id, { title: v }), "Banner updated")}
                   />
-                  <input
+                  <EditableText
                     className="w-full truncate bg-transparent text-sm text-brand-ink/60 outline-none focus:underline"
                     value={b.href}
-                    aria-label="Banner link"
-                    onChange={(e) => updateItem("banners", b.id, { href: e.target.value })}
+                    label="Banner link"
+                    onSave={(v) => run(updateItem("banners", b.id, { href: v }), "Banner updated")}
                   />
                 </div>
                 <label className="flex cursor-pointer items-center gap-2 text-sm font-bold">
-                  <input type="checkbox" checked={!!b.active} onChange={() => toggleBanner(b.id)} className="h-4 w-4 accent-brand-purple" />
+                  <input type="checkbox" checked={!!b.active} onChange={() => run(toggleBanner(b.id))} className="h-4 w-4 accent-brand-purple" />
                   {b.active ? "Live" : "Off"}
                 </label>
                 <button type="button" onClick={() => setDeleting(b)} aria-label={`Delete ${b.title}`} className="p-2 text-brand-ink/60 transition hover:bg-red-50 hover:text-red-600"><Trash2 size={18} /></button>
@@ -135,7 +151,7 @@ export default function BannerManager() {
         open={!!deleting}
         title="Delete this banner?"
         message={`"${deleting?.title || ""}" will be removed. This cannot be undone.`}
-        onConfirm={() => { removeBanner(deleting.id); toast("Banner deleted"); setDeleting(null); }}
+        onConfirm={() => { run(removeBanner(deleting.id), "Banner deleted"); setDeleting(null); }}
         onCancel={() => setDeleting(null)}
       />
     </>

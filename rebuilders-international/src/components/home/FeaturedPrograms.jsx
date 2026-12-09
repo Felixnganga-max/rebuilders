@@ -7,6 +7,7 @@ import CardRow from "../CardRow";
 
 export default function FeaturedPrograms() {
   const { programs } = useContent();
+  if (!programs.length) return null;
   return (
     <section className="bg-brand-mist py-24">
       <div className="container-x">

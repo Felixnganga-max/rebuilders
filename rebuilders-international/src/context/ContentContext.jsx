@@ -1,28 +1,23 @@
-import { createContext, useCallback, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { api, getToken } from "../lib/api";
 import {
-  books as seedBooks,
-  consultationTopics as seedConsultations,
+  calendly as seedCalendly,
   counselingDetails as seedCounselingInfo,
-  counselingTopics as seedCounseling,
-  initialBanners,
-  posts as seedPosts,
-  programs as seedPrograms,
-  testimonials as seedTestimonials,
-} from "../lib/mockData";
-import { calendly as seedCalendly, payment as seedPayment, site as seedSite, socials as seedSocials } from "../lib/siteConfig";
+  payment as seedPayment,
+  site as seedSite,
+  socials as seedSocials,
+} from "../lib/siteConfig";
 
 export const ContentContext = createContext(null);
 
-const STORAGE_KEY = "rebuilders-content-v2";
-
 const seed = () => ({
-  programs: seedPrograms,
-  consultations: seedConsultations,
-  counseling: seedCounseling,
-  books: seedBooks,
-  posts: seedPosts,
-  testimonials: seedTestimonials,
-  banners: initialBanners,
+  programs: [],
+  consultations: [],
+  counseling: [],
+  books: [],
+  posts: [],
+  testimonials: [],
+  banners: [],
   settings: {
     site: seedSite,
     calendly: seedCalendly,
@@ -32,83 +27,95 @@ const seed = () => ({
   },
 });
 
-function load() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const saved = JSON.parse(raw);
-      const base = seed();
-      // merge so new keys added in later versions still appear
-      return { ...base, ...saved, settings: { ...base.settings, ...(saved.settings || {}) } };
-    }
-  } catch {
-    /* storage unavailable or corrupt: fall back to seed data */
-  }
-  return seed();
-}
-
 /**
- * Content store for everything the dashboard can manage. For the mockup it
- * lives in React state and is mirrored to localStorage so changes survive a
- * refresh. When the backend exists, replace the bodies of the functions below
- * with API calls (the shape of the data and the hooks stay the same).
+ * Content store for everything the dashboard manages, backed by the API.
+ * Starts empty and fills from the server. Every change below calls the API first and
+ * only updates the screen with what the server returns. The functions return
+ * promises and throw Error(message) on failure, so callers should try/catch.
  */
 export function ContentProvider({ children }) {
-  const [data, setData] = useState(load);
+  const [data, setData] = useState(seed);
+  const [status, setStatus] = useState("loading"); // loading | online | offline
+  const initial = useRef(null);
+
+  const load = useCallback(async () => {
+    try {
+      const c = await api("/content");
+      setData((d) => ({ ...d, ...c, settings: { ...d.settings, ...c.settings } }));
+      setStatus("online");
+    } catch {
+      setStatus("offline");
+    }
+  }, []);
 
   useEffect(() => {
+    initial.current = load();
+  }, [load]);
+
+  // The public /content call only returns the live banner. The dashboard needs all of them.
+  const refreshBanners = useCallback(async () => {
+    const banners = await api("/banners");
+    setData((d) => ({ ...d, banners }));
+  }, []);
+  const loadAdmin = useCallback(async () => {
+    if (!getToken()) return;
+    await initial.current;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      await refreshBanners();
     } catch {
-      /* quota exceeded (large uploaded images) or blocked: keep working in memory */
+      /* not an admin, or offline: the public data stays */
     }
-  }, [data]);
+  }, [refreshBanners]);
 
-  // Generic CRUD used by the dashboard for every list.
-  const addItem = useCallback(
-    (key, item) => setData((d) => ({ ...d, [key]: [{ id: `${key}-${Date.now()}`, ...item }, ...d[key]] })),
-    []
-  );
-  const updateItem = useCallback(
-    (key, id, patch) => setData((d) => ({ ...d, [key]: d[key].map((x) => (x.id === id ? { ...x, ...patch } : x)) })),
-    []
-  );
-  const removeItem = useCallback((key, id) => setData((d) => ({ ...d, [key]: d[key].filter((x) => x.id !== id) })), []);
+  const addItem = useCallback(async (key, item) => {
+    const created = await api(`/${key}`, { method: "POST", body: item });
+    setData((d) => ({ ...d, [key]: [created, ...d[key]] }));
+    return created;
+  }, []);
+  const updateItem = useCallback(async (key, id, patch) => {
+    const updated = await api(`/${key}/${id}`, { method: "PUT", body: patch });
+    setData((d) => ({ ...d, [key]: d[key].map((x) => (x.id === id ? updated : x)) }));
+    return updated;
+  }, []);
+  const removeItem = useCallback(async (key, id) => {
+    await api(`/${key}/${id}`, { method: "DELETE" });
+    setData((d) => ({ ...d, [key]: d[key].filter((x) => x.id !== id) }));
+  }, []);
 
-  const updateSettings = useCallback(
-    (section, value) => setData((d) => ({ ...d, settings: { ...d.settings, [section]: value } })),
-    []
-  );
-  const resetAll = useCallback(() => setData(seed()), []);
+  const updateSettings = useCallback(async (section, value) => {
+    const settings = await api(`/settings/${section}`, { method: "PUT", body: value });
+    setData((d) => ({ ...d, settings: { ...d.settings, ...settings } }));
+  }, []);
 
-  // Only one banner floats at a time: activating one deactivates the rest.
-  const toggleBanner = useCallback(
-    (id) =>
-      setData((d) => {
-        const target = d.banners.find((b) => b.id === id);
-        if (!target) return d;
-        const next = !target.active;
-        return {
-          ...d,
-          banners: d.banners.map((b) => (b.id === id ? { ...b, active: next } : next ? { ...b, active: false } : b)),
-        };
-      }),
-    []
-  );
+  const resetAll = useCallback(async () => {
+    await api("/admin/reset-sample", { method: "POST", body: { confirm: true } });
+    await load();
+    await refreshBanners().catch(() => {});
+  }, [load, refreshBanners]);
 
-  // Shortcuts kept for the public pages.
-  const addPost = useCallback(
-    (p) =>
-      addItem("posts", { date: new Date().toISOString().slice(0, 10), readTime: "3 min read", category: "General", ...p }),
-    [addItem]
-  );
+  // Only one banner floats at a time: the server turns the others off and returns the full list.
+  const toggleBanner = useCallback(async (id) => {
+    const banners = await api(`/banners/${id}/toggle`, { method: "PATCH", body: {} });
+    setData((d) => ({ ...d, banners }));
+  }, []);
+
+  const addPost = useCallback((p) => addItem("posts", p), [addItem]);
   const removePost = useCallback((id) => removeItem("posts", id), [removeItem]);
-  const addBanner = useCallback((b) => addItem("banners", { active: true, href: "/", ...b }), [addItem]);
+  const addBanner = useCallback(
+    async (b) => {
+      const created = await api("/banners", { method: "POST", body: { active: true, href: "/", ...b } });
+      await refreshBanners(); // creating a live banner switches the others off
+      return created;
+    },
+    [refreshBanners]
+  );
   const removeBanner = useCallback((id) => removeItem("banners", id), [removeItem]);
 
   const value = useMemo(
     () => ({
       ...data,
+      status,
+      loadAdmin,
       addItem,
       updateItem,
       removeItem,
@@ -120,7 +127,7 @@ export function ContentProvider({ children }) {
       addBanner,
       removeBanner,
     }),
-    [data, addItem, updateItem, removeItem, updateSettings, resetAll, toggleBanner, addPost, removePost, addBanner, removeBanner]
+    [data, status, loadAdmin, addItem, updateItem, removeItem, updateSettings, resetAll, toggleBanner, addPost, removePost, addBanner, removeBanner]
   );
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;
 }

@@ -24,6 +24,10 @@ function loadAssets() {
 /** Opens Calendly's popup widget; falls back to a new tab if it cannot load. */
 export default function useCalendly() {
   const open = useCallback(async (url) => {
+    if (!url) {
+      window.location.assign("/contact"); // no Calendly link set yet: send them to the contact page
+      return;
+    }
     try {
       const Calendly = await loadAssets();
       Calendly.initPopupWidget({ url });

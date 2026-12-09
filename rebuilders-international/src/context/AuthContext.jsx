@@ -1,32 +1,41 @@
-import { createContext, useCallback, useMemo, useState } from "react";
+import { createContext, useCallback, useEffect, useMemo, useState } from "react";
+import { api, getToken, setToken } from "../lib/api";
 
 export const AuthContext = createContext(null);
 
-/**
- * MOCK AUTH. No credentials are checked: the forms exist, but anyone can
- * proceed. When the backend is ready, replace the bodies of login(), register()
- * and logout() with real API calls (see hooks/useAuth.js). Nothing else changes.
- */
+/** Real auth against the backend. The token is stored by lib/api.js and restored on page load. */
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(() => !!getToken()); // true while a saved session is being checked
 
-  const login = useCallback(async ({ email } = {}) => {
-    // TODO(backend): POST /api/auth/login
-    setUser({ name: "Doris", email: email || "doris@rebuilders.example", role: "admin" });
-    return true;
+  useEffect(() => {
+    if (!getToken()) return;
+    api("/auth/me")
+      .then((r) => setUser(r.user))
+      .catch(() => setToken(null))
+      .finally(() => setLoading(false));
   }, []);
 
-  const register = useCallback(async ({ name, email } = {}) => {
-    // TODO(backend): POST /api/auth/register
-    setUser({ name: name || "New Member", email: email || "", role: "member" });
-    return true;
-  }, []);
+  const start = ({ user: u, token }) => {
+    setToken(token);
+    setUser(u);
+    return u;
+  };
 
+  const login = useCallback(async ({ email, password } = {}) => start(await api("/auth/login", { method: "POST", body: { email, password } })), []);
+  const register = useCallback(
+    async ({ name, email, password } = {}) => start(await api("/auth/register", { method: "POST", body: { name, email, password } })),
+    []
+  );
   const logout = useCallback(() => {
-    // TODO(backend): POST /api/auth/logout
+    api("/auth/logout", { method: "POST", body: {} }).catch(() => {});
+    setToken(null);
     setUser(null);
   }, []);
 
-  const value = useMemo(() => ({ user, isAuthenticated: !!user, login, register, logout }), [user, login, register, logout]);
+  const value = useMemo(
+    () => ({ user, loading, isAuthenticated: !!user, isAdmin: user?.role === "admin", login, register, logout }),
+    [user, loading, login, register, logout]
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

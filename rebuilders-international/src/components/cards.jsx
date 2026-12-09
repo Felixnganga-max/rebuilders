@@ -31,7 +31,7 @@ export function ProgramCard({ p }) {
 }
 
 export function BookCard({ b }) {
-  const { whatsappLink } = useSettings();
+  const { whatsappLink, hasWhatsapp } = useSettings();
   return (
     <article className="group flex h-full flex-col  bg-white p-5 shadow-card transition hover:-translate-y-2">
       <div className="relative grid aspect-[3/4] place-items-center overflow-hidden bg-brand-black p-6 text-center text-white">
@@ -44,7 +44,7 @@ export function BookCard({ b }) {
       <p className="mt-4 flex-1 text-sm text-brand-ink/70">{b.blurb}</p>
       <div className="mt-4 flex items-center justify-between">
         <span className="font-display text-lg font-extrabold text-brand-purple">{b.price}</span>
-        <Button href={whatsappLink(`Hello, I would like to order the book "${b.title}".`)} variant="outline" className="!px-4 !py-2 text-sm">
+        <Button {...(hasWhatsapp ? { href: whatsappLink(`Hello, I would like to order the book "${b.title}".`) } : { to: "/contact" })} variant="outline" className="!px-4 !py-2 text-sm">
           Order
         </Button>
       </div>

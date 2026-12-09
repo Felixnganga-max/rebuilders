@@ -41,6 +41,7 @@ export default function ResourceManager({ config }) {
   const [query, setQuery] = useState("");
   const [editing, setEditing] = useState(null); // null | { id?: string, values }
   const [deleting, setDeleting] = useState(null);
+  const [saving, setSaving] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -52,24 +53,34 @@ export default function ResourceManager({ config }) {
   const startEdit = (item) => setEditing({ id: item.id, values: { ...item } });
   const setValue = (name, v) => setEditing((e) => ({ ...e, values: { ...e.values, [name]: v } }));
 
-  const save = (e) => {
+  const save = async (e) => {
     e.preventDefault();
     const { id, values } = editing;
-    if (id) {
-      content.updateItem(config.key, id, values);
-      toast.success(`${config.singular} updated`);
-    } else {
-      const extra = config.withDate ? { date: new Date().toISOString().slice(0, 10), readTime: "3 min read" } : {};
-      content.addItem(config.key, { ...extra, ...values });
-      toast.success(`${config.singular} added. It is now live on the website.`);
+    setSaving(true);
+    try {
+      if (id) {
+        await content.updateItem(config.key, id, values);
+        toast.success(`${config.singular} updated`);
+      } else {
+        await content.addItem(config.key, values);
+        toast.success(`${config.singular} added. It is now live on the website.`);
+      }
+      setEditing(null);
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setSaving(false);
     }
-    setEditing(null);
   };
 
-  const confirmDelete = () => {
-    content.removeItem(config.key, deleting.id);
-    toast(`${config.singular} deleted`);
-    setDeleting(null);
+  const confirmDelete = async () => {
+    try {
+      await content.removeItem(config.key, deleting.id);
+      toast(`${config.singular} deleted`);
+      setDeleting(null);
+    } catch (err) {
+      toast.error(err.message);
+    }
   };
 
   return (
@@ -126,7 +137,7 @@ export default function ResourceManager({ config }) {
         footer={
           <>
             <Btn variant="outline" onClick={() => setEditing(null)}>Cancel</Btn>
-            <Btn onClick={() => document.getElementById("resource-form")?.requestSubmit()}>{editing?.id ? "Save changes" : `Add ${config.singular.toLowerCase()}`}</Btn>
+            <Btn disabled={saving} onClick={() => document.getElementById("resource-form")?.requestSubmit()}>{saving ? "Saving..." : editing?.id ? "Save changes" : `Add ${config.singular.toLowerCase()}`}</Btn>
           </>
         }
       >

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { Plus, RotateCcw, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import useContent from "../../hooks/useContent";
-import { Btn, Card, ConfirmDialog, Label, PageHeader } from "../../components/dashboard/ui";
+import { Btn, Card, Label, PageHeader } from "../../components/dashboard/ui";
 
 function Text({ label, hint, value, onChange, type = "text", rows }) {
   return (
@@ -23,17 +23,25 @@ function Section({ title, description, initial, section, children }) {
   const [draft, setDraft] = useState(initial);
   useEffect(() => setDraft(initial), [initial]); // refresh after save or reset
   const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
-  const save = (e) => {
+  const [saving, setSaving] = useState(false);
+  const save = async (e) => {
     e.preventDefault();
-    updateSettings(section, draft);
-    toast.success(`${title} saved`);
+    setSaving(true);
+    try {
+      await updateSettings(section, draft);
+      toast.success(`${title} saved`);
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setSaving(false);
+    }
   };
   return (
     <Card title={title} description={description}>
       <form onSubmit={save} className="space-y-4">
         {children(draft, setDraft)}
         <div className="flex justify-end pt-2">
-          <Btn type="submit" disabled={!dirty}>Save changes</Btn>
+          <Btn type="submit" disabled={!dirty || saving}>{saving ? "Saving..." : "Save changes"}</Btn>
         </div>
       </form>
     </Card>
@@ -41,8 +49,7 @@ function Section({ title, description, initial, section, children }) {
 }
 
 export default function SettingsPage() {
-  const { settings, resetAll } = useContent();
-  const [confirmReset, setConfirmReset] = useState(false);
+  const { settings } = useContent();
   const { site, calendly, socials, payment, counseling } = settings;
 
   return (
@@ -129,19 +136,6 @@ export default function SettingsPage() {
           )}
         </Section>
       </div>
-
-      <Card title="Demo data" description="Everything you change here is saved in this browser only, until the backend is connected." className="mt-6">
-        <Btn variant="outline" onClick={() => setConfirmReset(true)}><RotateCcw size={16} /> Reset everything to the sample content</Btn>
-      </Card>
-
-      <ConfirmDialog
-        open={confirmReset}
-        title="Reset all content?"
-        message="This replaces every program, book, post, banner and setting with the original sample content."
-        confirmLabel="Reset"
-        onConfirm={() => { resetAll(); setConfirmReset(false); toast.success("Sample content restored"); }}
-        onCancel={() => setConfirmReset(false)}
-      />
     </>
   );
 }

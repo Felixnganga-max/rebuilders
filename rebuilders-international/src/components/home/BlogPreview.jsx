@@ -6,6 +6,7 @@ import CardRow from "../CardRow";
 
 export default function BlogPreview() {
   const { posts } = useContent();
+  if (!posts.length) return null;
   return (
     <section className="pb-24 pt-8">
       <div className="container-x">

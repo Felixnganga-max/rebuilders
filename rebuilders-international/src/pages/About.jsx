@@ -1,5 +1,4 @@
 import { stats, values } from "../lib/mockData";
-import { img } from "../lib/images";
 import Photo from "../components/Photo";
 import PageHero from "../components/PageHero";
 import SectionHeading from "../components/SectionHeading";
@@ -9,18 +8,19 @@ import Parallax from "../components/Parallax";
 import Icon from "../components/Icon";
 import CTABanner from "../components/home/CTABanner";
 import WhoWeServe from "../components/home/WhoWeServe";
+import { assets } from "../assets/assets";
 
 export default function About() {
   return (
     <>
-      <PageHero image={img.twoWomenChairs} pill="About Us" title="We are the" highlight="Rebuilders" text="A coaching, mentorship and training practice dedicated to helping people and organizations rebuild on stronger foundations." />
+      <PageHero image={assets.reb5} pill="About Us" title="We are the" highlight="Rebuilders" text="A coaching, mentorship and training practice dedicated to helping people and organizations rebuild on stronger foundations." />
 
       <section className="py-24">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2">
           <Reveal from="left">
             <Parallax speed={25}>
               <div className="max-w-md border-8 border-brand-purple shadow-card">
-                <Photo src={img.coach} alt="Doris, founder of Rebuilders International" className="aspect-[4/5] w-full" />
+                <Photo src={assets.coach} alt="Doris, founder of Rebuilders International" className="aspect-[4/5] w-full" />
               </div>
             </Parallax>
           </Reveal>

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, Image as ImageIcon, LayoutDashboard, LogOut, Menu, Settings, X } from "lucide-react";
 import useAuth from "../../hooks/useAuth";
+import useContent from "../../hooks/useContent";
 import { resourceList, resources } from "./resources";
 
 const groups = [
@@ -76,17 +77,25 @@ function SidebarContent({ onNavigate, onLogout }) {
 
 /** Standalone admin shell: its own sidebar and top bar, no public navbar or footer. */
 export default function DashboardLayout() {
-  const { user, logout } = useAuth();
+  const { user, logout, loading } = useAuth();
+  const { loadAdmin } = useContent();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (user?.role === "admin") loadAdmin();
+  }, [user, loadAdmin]);
 
   const handleLogout = () => {
     logout();
     navigate("/login");
   };
   const name = user?.name || "Guest";
+
+  if (loading) return <div className="grid min-h-screen place-items-center bg-[#F4F3F8] font-bold text-brand-ink/60">Loading...</div>;
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role !== "admin") return <Navigate to="/" replace />;
 
   return (
     <div className="min-h-screen bg-[#F4F3F8] lg:pl-64">

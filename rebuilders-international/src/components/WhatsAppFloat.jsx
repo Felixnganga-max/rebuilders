@@ -3,7 +3,8 @@ import { MessageCircle } from "lucide-react";
 import useSettings from "../hooks/useSettings";
 
 export default function WhatsAppFloat() {
-  const { whatsappLink } = useSettings();
+  const { whatsappLink, hasWhatsapp } = useSettings();
+  if (!hasWhatsapp) return null;
   return (
     <motion.a
       href={whatsappLink()}

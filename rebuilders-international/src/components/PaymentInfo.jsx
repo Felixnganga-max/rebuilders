@@ -8,7 +8,8 @@ const icons = [Smartphone, Smartphone, Landmark];
 
 /** Static payment details. There is no payment integration on purpose. */
 export default function PaymentInfo({ id = "how-to-pay" }) {
-  const { payment, whatsappLink } = useSettings();
+  const { payment, whatsappLink, hasWhatsapp } = useSettings();
+  if (!payment.methods?.length) return null; // nothing added in the dashboard yet
   return (
     <section id={id} className="scroll-mt-24 py-20">
       <div className="container-x">
@@ -32,10 +33,10 @@ export default function PaymentInfo({ id = "how-to-pay" }) {
               })}
             </CardRow>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <p className="font-medium">{payment.proofNote}</p>
-              <Button href={whatsappLink("Hello, I have made a payment. Here is my proof of payment.")} variant="outline">
+              {payment.proofNote && <p className="font-medium">{payment.proofNote}</p>}
+              {hasWhatsapp && <Button href={whatsappLink("Hello, I have made a payment. Here is my proof of payment.")} variant="outline">
                 <MessageCircle size={18} /> Send proof on WhatsApp
-              </Button>
+              </Button>}
             </div>
           </div>
         </Reveal>

@@ -17,12 +17,12 @@ export default function Footer() {
           </Link>
           <p className="mt-5 max-w-xs text-white/70">{site.tagline}. Coaching, mentorship and training, virtual and in person.</p>
           <ul className="mt-6 space-y-3 text-sm text-white/80">
-            <li className="flex items-center gap-3"><MapPin size={16} className="text-brand-purple-light" />{site.location}</li>
-            <li className="flex items-center gap-3"><Phone size={16} className="text-brand-purple-light" />{site.phone}</li>
-            <li className="flex items-center gap-3"><Mail size={16} className="text-brand-purple-light" />{site.email}</li>
+            {site.location && <li className="flex items-center gap-3"><MapPin size={16} className="text-brand-purple-light" />{site.location}</li>}
+            {site.phone && <li className="flex items-center gap-3"><Phone size={16} className="text-brand-purple-light" />{site.phone}</li>}
+            {site.email && <li className="flex items-center gap-3"><Mail size={16} className="text-brand-purple-light" />{site.email}</li>}
           </ul>
           <div className="mt-6 flex gap-3">
-            {socials.map((s) => (
+            {socials.filter((s) => s.href).map((s) => (
               <a key={s.id} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}
                 className="grid h-10 w-10 place-items-center bg-white/10 transition hover:-translate-y-1 hover:bg-brand-purple">
                 <Icon name={s.id} size={18} />
@@ -49,7 +49,7 @@ export default function Footer() {
           </ul>
         </Reveal>
 
-        <Reveal from="right" delay={0.3}>
+        {site.hours?.length > 0 && <Reveal from="right" delay={0.3}>
           <h3 className="mb-5 text-lg font-extrabold">Working Hours</h3>
           <ul className="space-y-4">
             {site.hours.map((h) => (
@@ -59,7 +59,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-        </Reveal>
+        </Reveal>}
       </div>
       <div className="relative border-t border-white/10 py-5 text-center text-sm text-white/50">
         &copy; {new Date().getFullYear()} {site.name}. All rights reserved.

@@ -12,6 +12,7 @@ import Icon from "../components/Icon";
 import Photo from "../components/Photo";
 import { img } from "../lib/images";
 import PaymentInfo from "../components/PaymentInfo";
+import EmptyState from "../components/EmptyState";
 
 // One page, three anchored sections. Navbar links go to /what-we-do#programs etc.
 export default function WhatWeDo() {
@@ -26,9 +27,10 @@ export default function WhatWeDo() {
       <section id="programs" className="scroll-mt-20 py-24">
         <div className="container-x">
           <SectionHeading pill="Programs" title="Structured programs for" highlight="lasting change" text="Training and mentorship programs for corporates, students and the general public." />
+          {programs.length === 0 ? <EmptyState className="mt-12" title="No programs yet" text="Programs will be listed here soon." /> : (
           <CardRow cols="md:grid-cols-2 lg:grid-cols-3" className="mt-12">
             {programs.map((p) => <RevealItem key={p.id}><ProgramCard p={p} /></RevealItem>)}
-          </CardRow>
+          </CardRow>)}
         </div>
       </section>
 
@@ -36,6 +38,7 @@ export default function WhatWeDo() {
       <section id="consultations" className="scroll-mt-20 bg-brand-mist py-24">
         <div className="container-x">
           <SectionHeading pill="Consultations" title="One-on-one" highlight="expert guidance" text="Bring a specific challenge. Leave with a clear plan." />
+          {consultationTopics.length === 0 ? <EmptyState className="mt-12" title="No consultation topics yet" text="Topics will be listed here soon." /> : (
           <CardRow cols="md:grid-cols-2 lg:grid-cols-3" className="mt-12">
             {consultationTopics.map((c) => (
               <RevealItem key={c.id}>
@@ -56,7 +59,7 @@ export default function WhatWeDo() {
                 </div>
               </RevealItem>
             ))}
-          </CardRow>
+          </CardRow>)}
         </div>
       </section>
 
@@ -66,10 +69,10 @@ export default function WhatWeDo() {
           <div>
             <SectionHeading pill="Counseling Sessions" title="A safe space to" highlight="heal and grow" text="Professional, compassionate counseling in a confidential setting." />
             <Reveal delay={0.1} className="mt-8 space-y-3 text-brand-ink/80">
-              <p className="flex items-center gap-3"><Clock className="text-brand-purple" size={20} />{counselingDetails.duration} per session</p>
-              <p className="flex items-center gap-3"><MapPin className="text-brand-purple" size={20} />{counselingDetails.modes}</p>
-              <p className="flex items-center gap-3"><Lock className="text-brand-purple" size={20} />{counselingDetails.note}</p>
-              <p className="font-display text-2xl font-extrabold text-brand-purple">{counselingDetails.price}</p>
+              {counselingDetails.duration && <p className="flex items-center gap-3"><Clock className="text-brand-purple" size={20} />{counselingDetails.duration} per session</p>}
+              {counselingDetails.modes && <p className="flex items-center gap-3"><MapPin className="text-brand-purple" size={20} />{counselingDetails.modes}</p>}
+              {counselingDetails.note && <p className="flex items-center gap-3"><Lock className="text-brand-purple" size={20} />{counselingDetails.note}</p>}
+              {counselingDetails.price && <p className="font-display text-2xl font-extrabold text-brand-purple">{counselingDetails.price}</p>}
             </Reveal>
             <Reveal delay={0.2} className="mt-8">
               <Button onClick={() => open(calendly.counseling)}><CalendarCheck size={18} /> Book a Counseling Session</Button>
@@ -78,6 +81,7 @@ export default function WhatWeDo() {
               <Photo src={img.counselor} alt="A counseling session in progress" className="h-72 w-full shadow-card" />
             </Reveal>
           </div>
+          {counselingTopics.length === 0 ? <EmptyState title="No counseling topics yet" text="Topics will be listed here soon." /> : (
           <CardRow cols="md:grid-cols-2">
             {counselingTopics.map((s) => (
               <RevealItem key={s.id} from="right">
@@ -88,7 +92,7 @@ export default function WhatWeDo() {
                 </div>
               </RevealItem>
             ))}
-          </CardRow>
+          </CardRow>)}
         </div>
       </section>
 
