@@ -9,6 +9,16 @@ const lists = [
   [Book, "books"], [Post, "posts"], [Testimonial, "testimonials"], [Banner, "banners"],
 ];
 
+/** Deletes all content and settings (users and messages are kept) so the dashboard starts from nothing. */
+export async function clearContent() {
+  for (const [M] of lists) {
+    const old = await M.find({ imagePublicId: { $exists: true, $ne: "" } }).select("imagePublicId");
+    await Promise.all(old.map((d) => deleteImage(d.imagePublicId)));
+    await M.deleteMany({});
+  }
+  await Settings.deleteMany({});
+}
+
 /**
  * Fills the content collections with the sample content from the front end.
  * reset=false: only runs when every collection is empty (safe on every start).

@@ -1,12 +1,25 @@
 import Settings, { SETTING_SECTIONS } from "../models/Settings.js";
 import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
-import { seedData as seed } from "../seed/loadSeed.js";
+// Blank starting settings: the dashboard fills these in.
+const blank = {
+  site: { name: "Rebuilders International", tagline: "Rebuilding lives, leaders and organizations", email: "", phone: "", whatsapp: "", location: "", hours: [] },
+  calendly: { programs: "", consultations: "", counseling: "", general: "" },
+  socials: [
+    { id: "facebook", label: "Facebook", href: "" },
+    { id: "instagram", label: "Instagram", href: "" },
+    { id: "youtube", label: "YouTube", href: "" },
+    { id: "linkedin", label: "LinkedIn", href: "" },
+    { id: "twitter", label: "X / Twitter", href: "" },
+  ],
+  payment: { intro: "", methods: [], proofNote: "" },
+  counseling: { duration: "", price: "", modes: "", note: "" },
+};
 
 /** Returns the settings document, creating it from the sample values the first time. */
 export async function getSettings() {
   let doc = await Settings.findOne({ key: "main" });
-  if (!doc) doc = await Settings.create({ key: "main", ...seed.settings });
+  if (!doc) doc = await Settings.create({ key: "main", ...blank });
   return doc;
 }
 
