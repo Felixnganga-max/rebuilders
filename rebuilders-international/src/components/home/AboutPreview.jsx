@@ -16,7 +16,7 @@ export default function AboutPreview() {
             <div className="h-full border-8 border-white bg-brand-purple shadow-card"><Photo src={ assets.reb1} alt="Two women laughing together" className="h-full w-full" /></div>
           </Parallax>
           <Parallax speed={-40} rotate={4} className="absolute bottom-0 left-0 h-1/2 w-1/2">
-            <div className="h-full border-8 border-white bg-brand-black shadow-card"><Photo src={ assets.reb11} alt="Two women in conversation" className="h-full w-full" /></div>
+            <div className="h-full border-8 border-white bg-brand-black shadow-card"><Photo src={ assets.morris} alt="Two women in conversation" className="h-full w-full" /></div>
           </Parallax>
           <Float className="absolute left-0 top-10" duration={4.5}>
             <div className="-rotate-6  bg-brand-purple px-6 py-4 text-center text-white shadow-card">
