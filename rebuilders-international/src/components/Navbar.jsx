@@ -5,6 +5,8 @@ import { ChevronDown, LayoutGrid, Menu, User, X } from "lucide-react";
 import { services } from "../lib/mockData";
 import { site } from "../lib/siteConfig";
 import useAuth from "../hooks/useAuth";
+import useSettings from "../hooks/useSettings";
+import useCalendly from "../hooks/useCalendly";
 import Button from "./Button";
 import Icon from "./Icon";
 import { assets } from "../assets/assets";
@@ -83,6 +85,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { isAuthenticated } = useAuth();
+  const { open } = useCalendly();
+  const { calendly } = useSettings();
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
@@ -93,6 +97,11 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => setMobileOpen(false), [pathname]);
+
+  const book = () => {
+    setMobileOpen(false);
+    open(calendly.general);
+  };
 
   const linkCls = ({ isActive }) =>
     `font-bold transition-colors hover:text-brand-purple ${isActive ? "text-brand-purple" : "text-brand-ink"}`;
@@ -108,14 +117,13 @@ export default function Navbar() {
     >
       <div className="container-x flex items-center justify-between gap-4">
         {/* Logo = Home */}
-   {/* Logo = Home */}
-<Link to="/" aria-label={`${site.name} home`} className="flex items-center">
-  <img
-    src={assets.logo}
-    alt={`${site.name} logo`}
-    className={`w-auto object-contain transition-all duration-300 ${scrolled ? "h-10" : "h-12"}`}
-  />
-</Link>
+        <Link to="/" aria-label={`${site.name} home`} className="flex items-center">
+          <img
+            src={assets.logo}
+            alt={`${site.name} logo`}
+            className={`w-auto object-contain transition-all duration-300 ${scrolled ? "h-10" : "h-12"}`}
+          />
+        </Link>
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
@@ -158,12 +166,16 @@ export default function Navbar() {
           >
             <User size={20} />
           </Link>
-          <Button to="/login?mode=signup">Start Your Rebuild</Button>
+          <Button onClick={book}>Book Your Session</Button>
         </div>
 
         {/* Mobile toggle */}
         <div className="flex items-center gap-2 lg:hidden">
-          <Link to="/login" aria-label="Log in" className="grid h-10 w-10 place-items-center border border-brand-purple/20">
+          <Link
+            to={isAuthenticated ? "/dashboard" : "/login"}
+            aria-label={isAuthenticated ? "Open dashboard" : "Log in"}
+            className="grid h-10 w-10 place-items-center border border-brand-purple/20"
+          >
             <User size={18} />
           </Link>
           <button
@@ -201,7 +213,7 @@ export default function Navbar() {
                   {l.label}
                 </NavLink>
               ))}
-              <Button to="/login?mode=signup" className="mt-3 w-full">Start Your Rebuild</Button>
+              <Button onClick={book} className="mt-3 w-full">Book Your Session</Button>
             </div>
           </motion.nav>
         )}
