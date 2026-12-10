@@ -5,22 +5,22 @@ import { assets } from "../assets/assets";
 
 export const audiences = [
   {
-    id: "corporates", image: assets.reb3,
-    title: "Corporates",
-    icon: "Building2",
-    text: "Leadership development, team culture and performance coaching for organizations.",
+    id: "teenagers", image: assets.reb3,
+    title: "Teenagers",
+    icon: "Users",
+    text: "Confidence, identity and healthy choices for teens navigating school, friendships and growing up.",
   },
   {
-    id: "students", image:  assets.reb9,
+    id: "students", image: assets.reb9,
     title: "Students",
     icon: "GraduationCap",
     text: "Mentorship, career direction and life skills for young people finding their path.",
   },
   {
-    id: "general", image:  assets.reb8,
-    title: "General Public",
-    icon: "Users",
-    text: "Personal growth, relationships and purpose for individuals and families.",
+    id: "preteens", image: assets.reb20,
+    title: "Parents & Preteens",
+    icon: "Heart",
+    text: "Gentle guidance on emotions, self-esteem and values as children move toward their teenage years.",
   },
 ];
 
@@ -33,7 +33,7 @@ export const services = [
     text: "Structured training and mentorship programs, virtual or in person.",
   },
   {
-    id: "consultations", image:assets.reb6,
+    id: "consultations", image: assets.reb6,
     title: "Consultations",
     path: "/what-we-do#consultations",
     icon: "MessagesSquare",
@@ -50,7 +50,7 @@ export const services = [
 
 export const stats = [
   { id: "years", value: "10+", label: "Years of Experience", icon: "Award" },
-  { id: "clients", value: "2,500+", label: "Lives Impacted", icon: "Users" },
+  { id: "clients", value: "15,000+", label: "Lives Impacted", icon: "Users" },
   { id: "programs", image: img.penTable, value: "30+", label: "Programs Delivered", icon: "Layers" },
   { id: "books", value: "4", label: "Books Published", icon: "BookOpen" },
 ];

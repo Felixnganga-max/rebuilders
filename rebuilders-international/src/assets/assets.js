@@ -18,6 +18,7 @@ import reb15 from "./reb15.png"
 import reb16 from "./reb16.png"
 import reb18 from "./reb18.png"
 import morris from "./morris.jpeg"
+import reb20 from "./reb20.png"
 export const assets = {
-    reb1, reb2, reb3, reb5, coach,reb6, reb8, reb9, reb10, reb11, reb12, reb13, reb15,reb16,reb18, logo, st, morris
+    reb1, reb2, reb3, reb20, reb5, coach,reb6, reb8, reb9, reb10, reb11, reb12, reb13, reb15,reb16,reb18, logo, st, morris
 }
