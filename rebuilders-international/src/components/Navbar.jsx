@@ -12,7 +12,7 @@ import { assets } from "../assets/assets";
 const links = [
   { to: "/books", label: "Books" },
   { to: "/blog", label: "Blog" },
-  { to: "/about", label: "About Us" },
+  { to: "/about", label: "Who We Are" },
   { to: "/contact", label: "Contact" },
 ];
 
