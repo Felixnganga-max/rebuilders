@@ -4,7 +4,7 @@ import reb3 from "./reb3.png"
 import reb6 from "./reb6.png"
 import coach from "./coach.jpeg"
 import reb5 from "./reb5.png"
-import reb8 from "./reb8.png"
+import reb8 from "./reb8.jpeg"
 import logo from "./logo.png"
 import st from "./st.png"
 

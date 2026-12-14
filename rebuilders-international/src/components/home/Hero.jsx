@@ -63,7 +63,7 @@ export default function Hero() {
             {...rise(0.2)}
             className="max-w-4xl text-[1.65rem] font-extrabold leading-[1.15] text-white sm:text-4xl sm:leading-[1.1] lg:text-5xl xl:text-[3.5rem]"
           >
-            Coaching, consultation and counseling with Doris for teenagers and young adults ready for real change.
+           Coaching, mentorship and counseling for teenagers, preteens and young adults 9-22 years and parents consultations
           </motion.h1>
           <motion.p {...rise(0.35)} className="mt-4 max-w-xl text-sm text-white/85 sm:mt-5 sm:text-lg">
             A safe, confidential space to talk things through, find your direction and build the confidence to move forward.
